@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Learn</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="apple-mobile-web-app-title" content="Learn">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+  :root {
+    --fond-page: #f5f6f8; --carte: #ffffff; --texte: #1f2430; --pale: #6b7280; --trait: #e3e6eb;
+    --accent: #4f6bed; --accent-texte: #ffffff; --bien: #1f9d55; --bien-fond: #e6f6ec; --mal: #d64545; --mal-fond: #fdecec;
+    --chaud: #e8590c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fond-page: #111827; --carte: #1b2333; --texte: #e8ebf1; --pale: #9aa3b2; --trait: #2c3547;
+      --accent: #7189ff; --accent-texte: #0b1020; --bien: #4ad07f; --bien-fond: #16301f; --mal: #ff7070; --mal-fond: #3a1c1c;
+      --chaud: #ff8a3d;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--fond-page); color: var(--texte);
+    font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); min-height: 100dvh;
+    display: flex; flex-direction: column; }
+  h1 { font-size: 1.5rem; margin: 8px 0 16px; }
+  .cache { display: none !important; }
+  .badges { display: flex; gap: 10px; margin-bottom: 16px; }
+  .badge { flex: 1; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 12px; text-align: center; }
+  .badge b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+  .badge span { color: var(--pale); font-size: .85rem; }
+  .badge.chaud b { color: var(--chaud); }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 14px; }
+  .grand { width: 100%; padding: 16px; font-size: 1.15rem; font-weight: 700; background: var(--accent); color: var(--accent-texte);
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, black); }
+  .grand:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 60%, black); }
+  .grand:disabled { opacity: .4; }
+  .second { width: 100%; padding: 14px; background: transparent; color: var(--accent); font-weight: 600; }
+  .info { color: var(--pale); font-size: .9rem; margin: 10px 0 18px; text-align: center; }
+  .themes { display: grid; gap: 8px; margin-top: 8px; }
+  .theme { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; text-align: left;
+    background: var(--carte); border: 1px solid var(--trait); padding: 12px 14px; color: var(--texte); }
+  .theme small { color: var(--pale); font-variant-numeric: tabular-nums; }
+  .barre { grid-column: 1 / -1; height: 8px; background: var(--trait); border-radius: 99px; overflow: hidden; display: flex; }
+  .barre i { display: block; height: 100%; }
+  .barre .o { background: var(--bien); } .barre .g { background: color-mix(in srgb, var(--bien) 35%, transparent); }
+  .haut { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .quitter { background: none; color: var(--pale); font-size: 1.6rem; padding: 0 6px; line-height: 1; }
+  .progression { flex: 1; height: 14px; background: var(--trait); border-radius: 99px; overflow: hidden; }
+  .progression i { display: block; height: 100%; width: 0; background: var(--bien); border-radius: 99px; transition: width .3s; }
+  .etiquette { display: inline-block; font-size: .8rem; color: var(--pale); border: 1px solid var(--trait); border-radius: 99px;
+    padding: 2px 10px; margin-bottom: 10px; }
+  .question { font-size: 1.25rem; font-weight: 650; margin: 0 0 18px; overflow-wrap: anywhere; }
+  .choix-liste { display: grid; gap: 10px; }
+  .choix { text-align: left; padding: 14px 16px; background: var(--carte); color: var(--texte); border: 2px solid var(--trait);
+    box-shadow: 0 3px 0 var(--trait); overflow-wrap: anywhere; min-height: 56px; }
+  .choix:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--trait); }
+  .choix.juste { border-color: var(--bien); background: var(--bien-fond); box-shadow: 0 3px 0 var(--bien); }
+  .choix.faux { border-color: var(--mal); background: var(--mal-fond); box-shadow: 0 3px 0 var(--mal); }
+  .choix:disabled { cursor: default; }
+  .retour { position: sticky; bottom: 0; margin: 18px -16px 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; animation: monter .18s ease-out; }
+  .retour.bien { background: var(--bien-fond); } .retour.mal { background: var(--mal-fond); }
+  .retour h3 { margin: 0 0 6px; } .retour.bien h3 { color: var(--bien); } .retour.mal h3 { color: var(--mal); }
+  .retour p { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .retour .grand { margin-top: 6px; }
+  .retour.mal .grand { background: var(--mal); box-shadow: 0 4px 0 color-mix(in srgb, var(--mal) 60%, black); }
+  .retour.bien .grand { background: var(--bien); box-shadow: 0 4px 0 color-mix(in srgb, var(--bien) 60%, black); }
+  @keyframes monter { from { transform: translateY(30px); opacity: 0; } }
+  .fin { text-align: center; margin-top: 8vh; }
+  .fin h2 { margin: 8px 0; }
+  .fin .rangee { display: flex; gap: 10px; margin: 20px 0; }
+  .secouer { animation: secouer .35s; }
+  @keyframes secouer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .note-reprise { color: var(--pale); font-size: .85rem; margin-bottom: 8px; }
+  .erreur { color: var(--mal); text-align: center; margin-top: 30vh; }
+</style>
+</head>
+<body>
+<main>
+  <!-- Accueil -->
+  <section id="principal">
+    <h1>Learn</h1>
+    <div class="badges">
+      <div class="badge chaud"><b id="serie">0</b><span>jours de suite</span></div>
+      <div class="badge"><b id="xp">0</b><span>XP</span></div>
+      <div class="badge"><b id="xpJour">0</b><span>XP aujourd’hui</span></div>
+    </div>
+    <button class="grand" id="debut">Commencer</button>
+    <p class="info" id="resume"></p>
+    <div class="themes" id="themes"></div>
+  </section>
+
+  <!-- Question -->
+  <section id="jeu" class="cache">
+    <div class="haut">
+      <button class="quitter" id="quitter" aria-label="Quitter">✕</button>
+      <div class="progression"><i id="barre"></i></div>
+    </div>
+    <div id="noteReprise" class="note-reprise cache">Vous venez de la manquer</div>
+    <span class="etiquette" id="etiquette"></span>
+    <p class="question" id="question"></p>
+    <div class="choix-liste" id="choix-liste"></div>
+    <div class="retour cache" id="retour">
+      <h3 id="retourTitre"></h3>
+      <p id="retourTexte"></p>
+      <button class="grand" id="continuer">Continuer</button>
+    </div>
+  </section>
+
+  <!-- Fin de partie -->
+  <section id="fin" class="cache fin">
+    <h2 id="finTitre">Partie finie</h2>
+    <div class="rangee">
+      <div class="badge"><b id="finJustes">0</b><span>justes</span></div>
+      <div class="badge"><b id="finXp">0</b><span>+XP</span></div>
+      <div class="badge chaud"><b id="finSerie">0</b><span>jours de suite</span></div>
+    </div>
+    <button class="grand" id="encore">Dix questions de plus</button>
+    <button class="second" id="retourAccueil">Accueil</button>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const api = async (chemin, corps) => {
+  const r = await fetch(chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {});
+  if (!r.ok) throw new Error(`${chemin}: ${r.status}`);
+  return r.json();
+};
+const montrer = (id) => ["principal", "jeu", "fin"].forEach((s) => $(s).classList.toggle("cache", s !== id));
+
+let file = [], total = 0, faites = 0, justes = 0, gagnes = 0, themeActif = null, actuelle = null;
+const enregistrees = new Set();   // questions déjà enregistrées dans cette partie
+
+async function accueil() {
+  montrer("principal");
+  try {
+    const d = await api("/api/etat");
+    $("serie").textContent = d.serie; $("xp").textContent = d.xp; $("xpJour").textContent = d.aujourdhui.xp;
+    $("resume").textContent = `${d.sues} sur ${d.total} sues, ${d.a_revoir} à revoir, ${d.aujourdhui.parties} partie(s) aujourd’hui`;
+    $("themes").innerHTML = "";
+    for (const k of d.themes) {
+      const b = document.createElement("button");
+      b.className = "theme";
+      const o = (100 * k.sues / k.total).toFixed(1), g = (100 * (k.vues - k.sues) / k.total).toFixed(1);
+      b.innerHTML = `<span></span><small>${k.sues}/${k.total}</small><div class="barre"><i class="o" style="width:${o}%"></i><i class="g" style="width:${g}%"></i></div>`;
+      b.firstChild.textContent = k.theme;
+      b.onclick = () => commencer(k.theme);
+      $("themes").append(b);
+    }
+  } catch (e) { $("resume").textContent = "Serveur injoignable : " + e.message; }
+}
+
+async function commencer(theme = null) {
+  themeActif = theme;
+  const t = await api("/api/partie" + (theme ? "?theme=" + encodeURIComponent(theme) : ""));
+  file = t.questions.map((s) => ({ ...s, reprise: false }));
+  total = file.length; faites = 0; justes = 0; gagnes = 0; enregistrees.clear();
+  montrer("jeu"); suivante();
+}
+
+function suivante() {
+  if (!file.length) return terminer();
+  actuelle = file.shift();
+  $("barre").style.width = (100 * faites / total) + "%";
+  $("etiquette").textContent = actuelle.theme;
+  $("question").textContent = actuelle.question;
+  $("noteReprise").classList.toggle("cache", !actuelle.reprise);
+  $("retour").classList.add("cache");
+  $("choix-liste").innerHTML = "";
+  actuelle.choix.forEach((texte, i) => {
+    const b = document.createElement("button");
+    b.className = "choix"; b.textContent = texte;
+    b.onclick = () => choisir(i);
+    $("choix-liste").append(b);
+  });
+}
+
+function choisir(i) {
+  const juste = i === actuelle.juste;
+  const boutons = [...$("choix-liste").children];
+  boutons.forEach((b) => (b.disabled = true));
+  boutons[actuelle.juste].classList.add("juste");
+  if (!juste) { boutons[i].classList.add("faux"); boutons[i].classList.add("secouer"); navigator.vibrate?.(80); }
+  // Seule la première réponse compte ; une question manquée revient en fin de partie, sans points
+  if (!enregistrees.has(actuelle.id)) {
+    enregistrees.add(actuelle.id);
+    api("/api/reponse", { question_id: actuelle.id, juste: juste }).catch(() => {});
+    if (juste) { justes++; gagnes += 10; }
+  }
+  if (juste) faites++;
+  else file.push(melanger({ ...actuelle, reprise: true }));
+  const g = $("retour");
+  g.className = "retour " + (juste ? "bien" : "mal");
+  $("retourTitre").textContent = juste ? "Juste" : "La bonne réponse";
+  $("retourTexte").textContent = juste ? actuelle.explication : `${actuelle.choix[actuelle.juste]}. ${actuelle.explication}`;
+  $("continuer").textContent = "Continuer";
+  $("continuer").focus({ preventScroll: true });
+  g.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+function melanger(s) {   // on retient le contenu, pas la position
+  const texteJuste = s.choix[s.juste];
+  s.choix = [...s.choix].sort(() => Math.random() - 0.5);
+  s.juste = s.choix.indexOf(texteJuste);
+  return s;
+}
+
+async function terminer() {
+  $("barre").style.width = "100%";
+  let d = null;
+  try { d = await api("/api/partie-finie", {}); } catch {}
+  gagnes += 20;
+  const taux = justes / total;
+  $("finTitre").textContent = taux === 1 ? "Sans faute" : taux >= .7 ? "Bonne partie" : "Cela viendra en révisant";
+  $("finJustes").textContent = `${justes}/${total}`;
+  $("finXp").textContent = gagnes;
+  $("finSerie").textContent = d ? d.serie : "?";
+  montrer("fin");
+}
+
+$("debut").onclick = () => commencer();
+$("continuer").onclick = suivante;
+$("quitter").onclick = accueil;
+$("encore").onclick = () => commencer(themeActif);
+$("retourAccueil").onclick = accueil;
+document.addEventListener("keydown", (e) => {
+  if ($("jeu").classList.contains("cache")) return;
+  if (!$("retour").classList.contains("cache") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); suivante(); }
+  else if ($("retour").classList.contains("cache") && "1234".includes(e.key)) choisir(+e.key - 1);
+});
+accueil();
+</script>
+</body>
+</html>

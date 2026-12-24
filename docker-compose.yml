@@ -1,0 +1,10 @@
+services:
+  learn:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"   # cette machine seulement ; un reverse proxy fait le reste
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - ./donnees:/donnees       # la progression (SQLite)

@@ -1,0 +1,644 @@
+[
+ {
+  "id": "t:systemd:sens",
+  "type": "terme-sens",
+  "terme": "systemd",
+  "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:systemd:nom",
+  "type": "sens-terme",
+  "masque": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
+  "terme": "systemd",
+  "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:cron:sens",
+  "type": "terme-sens",
+  "terme": "cron",
+  "sens": "Le planificateur historique de Linux : telle commande à telle heure.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:cron:nom",
+  "type": "sens-terme",
+  "masque": "Le planificateur historique de Linux : telle commande à telle heure.",
+  "terme": "cron",
+  "sens": "Le planificateur historique de Linux : telle commande à telle heure.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:ssh:sens",
+  "type": "terme-sens",
+  "terme": "SSH",
+  "sens": "Une connexion chiffrée au terminal d’une machine distante.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:ssh:nom",
+  "type": "sens-terme",
+  "masque": "Une connexion chiffrée au terminal d’une machine distante.",
+  "terme": "SSH",
+  "sens": "Une connexion chiffrée au terminal d’une machine distante.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:journal-log:sens",
+  "type": "terme-sens",
+  "terme": "Journal (log)",
+  "sens": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:journal-log:nom",
+  "type": "sens-terme",
+  "masque": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
+  "terme": "Journal (log)",
+  "sens": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:machine-virtuelle:sens",
+  "type": "terme-sens",
+  "terme": "Machine virtuelle",
+  "sens": "Un ordinateur complet simulé à l’intérieur d’un autre.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:machine-virtuelle:nom",
+  "type": "sens-terme",
+  "masque": "Un ordinateur complet simulé à l’intérieur d’un autre.",
+  "terme": "Machine virtuelle",
+  "sens": "Un ordinateur complet simulé à l’intérieur d’un autre.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:kvm:sens",
+  "type": "terme-sens",
+  "terme": "KVM",
+  "sens": "Le moteur de virtualisation intégré à Linux.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:kvm:nom",
+  "type": "sens-terme",
+  "masque": "Le moteur de virtualisation intégré à Linux.",
+  "terme": "KVM",
+  "sens": "Le moteur de virtualisation intégré à Linux.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:git:sens",
+  "type": "terme-sens",
+  "terme": "Git",
+  "sens": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:git:nom",
+  "type": "sens-terme",
+  "masque": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
+  "terme": "Git",
+  "sens": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
+  "theme": "Linux"
+ },
+ {
+  "id": "t:reseau-prive-vpn:sens",
+  "type": "terme-sens",
+  "terme": "Réseau privé (VPN)",
+  "sens": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:reseau-prive-vpn:nom",
+  "type": "sens-terme",
+  "masque": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
+  "terme": "Réseau privé (VPN)",
+  "sens": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:tailscale:sens",
+  "type": "terme-sens",
+  "terme": "Tailscale",
+  "sens": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:tailscale:nom",
+  "type": "sens-terme",
+  "masque": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
+  "terme": "Tailscale",
+  "sens": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:port:sens",
+  "type": "terme-sens",
+  "terme": "Port",
+  "sens": "Une porte numérotée d’une machine ; chaque service écoute derrière la sienne.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:port:nom",
+  "type": "sens-terme",
+  "masque": "Une ___e numérotée d’une machine ; chaque service écoute derrière la sienne.",
+  "terme": "Port",
+  "sens": "Une porte numérotée d’une machine ; chaque service écoute derrière la sienne.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:pare-feu:sens",
+  "type": "terme-sens",
+  "terme": "Pare-feu",
+  "sens": "Le gardien qui décide qui peut frapper à quelle porte.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:pare-feu:nom",
+  "type": "sens-terme",
+  "masque": "Le gardien qui décide qui peut frapper à quelle porte.",
+  "terme": "Pare-feu",
+  "sens": "Le gardien qui décide qui peut frapper à quelle porte.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:reverse-proxy:sens",
+  "type": "terme-sens",
+  "terme": "Reverse proxy",
+  "sens": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:reverse-proxy:nom",
+  "type": "sens-terme",
+  "masque": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
+  "terme": "Reverse proxy",
+  "sens": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:https:sens",
+  "type": "terme-sens",
+  "terme": "HTTPS",
+  "sens": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:https:nom",
+  "type": "sens-terme",
+  "masque": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
+  "terme": "HTTPS",
+  "sens": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:dns:sens",
+  "type": "terme-sens",
+  "terme": "DNS",
+  "sens": "L’annuaire qui traduit un nom en adresse.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:dns:nom",
+  "type": "sens-terme",
+  "masque": "L’annuaire qui traduit un nom en adresse.",
+  "terme": "DNS",
+  "sens": "L’annuaire qui traduit un nom en adresse.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:dns-01:sens",
+  "type": "terme-sens",
+  "terme": "DNS-01",
+  "sens": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:dns-01:nom",
+  "type": "sens-terme",
+  "masque": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
+  "terme": "DNS-01",
+  "sens": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:env:sens",
+  "type": "terme-sens",
+  "terme": ".env",
+  "sens": "Le fichier des secrets, gardé hors de Git.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:env:nom",
+  "type": "sens-terme",
+  "masque": "Le fichier des secrets, gardé hors de Git.",
+  "terme": ".env",
+  "sens": "Le fichier des secrets, gardé hors de Git.",
+  "theme": "Réseau et sécurité"
+ },
+ {
+  "id": "t:conteneur:sens",
+  "type": "terme-sens",
+  "terme": "Conteneur",
+  "sens": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:conteneur:nom",
+  "type": "sens-terme",
+  "masque": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
+  "terme": "Conteneur",
+  "sens": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:docker:sens",
+  "type": "terme-sens",
+  "terme": "Docker",
+  "sens": "Le logiciel qui fait tourner les conteneurs.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:docker:nom",
+  "type": "sens-terme",
+  "masque": "Le logiciel qui fait tourner les conteneurs.",
+  "terme": "Docker",
+  "sens": "Le logiciel qui fait tourner les conteneurs.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:docker-compose:sens",
+  "type": "terme-sens",
+  "terme": "Docker Compose",
+  "sens": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:docker-compose:nom",
+  "type": "sens-terme",
+  "masque": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
+  "terme": "Docker Compose",
+  "sens": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:volume:sens",
+  "type": "terme-sens",
+  "terme": "Volume",
+  "sens": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:volume:nom",
+  "type": "sens-terme",
+  "masque": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
+  "terme": "Volume",
+  "sens": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:sidecar:sens",
+  "type": "terme-sens",
+  "terme": "sidecar",
+  "sens": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:sidecar:nom",
+  "type": "sens-terme",
+  "masque": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
+  "terme": "sidecar",
+  "sens": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
+  "theme": "Docker"
+ },
+ {
+  "id": "t:restic:sens",
+  "type": "terme-sens",
+  "terme": "restic",
+  "sens": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:restic:nom",
+  "type": "sens-terme",
+  "masque": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
+  "terme": "restic",
+  "sens": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:deduplication:sens",
+  "type": "terme-sens",
+  "terme": "Déduplication",
+  "sens": "Deux morceaux identiques ne sont stockés qu’une fois.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:deduplication:nom",
+  "type": "sens-terme",
+  "masque": "Deux morceaux identiques ne sont stockés qu’une fois.",
+  "terme": "Déduplication",
+  "sens": "Deux morceaux identiques ne sont stockés qu’une fois.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:rpo:sens",
+  "type": "terme-sens",
+  "terme": "RPO",
+  "sens": "La quantité de données qu’on accepte de perdre, comptée en temps.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:rpo:nom",
+  "type": "sens-terme",
+  "masque": "La quantité de données qu’on accepte de perdre, comptée en temps.",
+  "terme": "RPO",
+  "sens": "La quantité de données qu’on accepte de perdre, comptée en temps.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:rto:sens",
+  "type": "terme-sens",
+  "terme": "RTO",
+  "sens": "Le temps qu’il faut pour tout remettre en marche.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:rto:nom",
+  "type": "sens-terme",
+  "masque": "Le temps qu’il faut pour tout remettre en marche.",
+  "terme": "RTO",
+  "sens": "Le temps qu’il faut pour tout remettre en marche.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:metrique:sens",
+  "type": "terme-sens",
+  "terme": "Métrique",
+  "sens": "Une mesure prise régulièrement : température, mémoire, espace disque.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:metrique:nom",
+  "type": "sens-terme",
+  "masque": "Une mesure prise régulièrement : température, mémoire, espace disque.",
+  "terme": "Métrique",
+  "sens": "Une mesure prise régulièrement : température, mémoire, espace disque.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:homme-mort:sens",
+  "type": "terme-sens",
+  "terme": "Homme mort",
+  "sens": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:homme-mort:nom",
+  "type": "sens-terme",
+  "masque": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
+  "terme": "Homme mort",
+  "sens": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
+  "theme": "Sauvegarde et supervision"
+ },
+ {
+  "id": "t:api:sens",
+  "type": "terme-sens",
+  "terme": "API",
+  "sens": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:api:nom",
+  "type": "sens-terme",
+  "masque": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
+  "terme": "API",
+  "sens": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:sqlite:sens",
+  "type": "terme-sens",
+  "terme": "SQLite",
+  "sens": "Une base de données complète dans un seul fichier.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:sqlite:nom",
+  "type": "sens-terme",
+  "masque": "Une base de données complète dans un seul fichier.",
+  "terme": "SQLite",
+  "sens": "Une base de données complète dans un seul fichier.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:postgresql:sens",
+  "type": "terme-sens",
+  "terme": "PostgreSQL",
+  "sens": "Une base de données libre, utilisée en entreprise.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:postgresql:nom",
+  "type": "sens-terme",
+  "masque": "Une base de données libre, utilisée en entreprise.",
+  "terme": "PostgreSQL",
+  "sens": "Une base de données libre, utilisée en entreprise.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:ocr:sens",
+  "type": "terme-sens",
+  "terme": "OCR",
+  "sens": "La lecture automatique du texte sur une image ou un papier scanné.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:ocr:nom",
+  "type": "sens-terme",
+  "masque": "La lecture automatique du texte sur une image ou un papier scanné.",
+  "terme": "OCR",
+  "sens": "La lecture automatique du texte sur une image ou un papier scanné.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:modele-de-langage:sens",
+  "type": "terme-sens",
+  "terme": "Modèle de langage",
+  "sens": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:modele-de-langage:nom",
+  "type": "sens-terme",
+  "masque": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
+  "terme": "Modèle de langage",
+  "sens": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:token:sens",
+  "type": "terme-sens",
+  "terme": "token",
+  "sens": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:token:nom",
+  "type": "sens-terme",
+  "masque": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
+  "terme": "token",
+  "sens": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:410-gone:sens",
+  "type": "terme-sens",
+  "terme": "410 Gone",
+  "sens": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:410-gone:nom",
+  "type": "sens-terme",
+  "masque": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
+  "terme": "410 Gone",
+  "sens": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:cloudflare-worker:sens",
+  "type": "terme-sens",
+  "terme": "Cloudflare Worker",
+  "sens": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "t:cloudflare-worker:nom",
+  "type": "sens-terme",
+  "masque": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
+  "terme": "Cloudflare Worker",
+  "sens": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
+  "theme": "Données et web"
+ },
+ {
+  "id": "m:kvm",
+  "theme": "Sigles",
+  "question": "Que veut dire KVM ?",
+  "choix": [
+   "Kernel-based Virtual Machine",
+   "Kernel Volume Manager",
+   "Keyboard Video Mouse",
+   "Key Value Machine"
+  ],
+  "explication": "La virtualisation intégrée au noyau Linux. Elle s'appuie sur le processeur.",
+  "type": "choix"
+ },
+ {
+  "id": "m:ufw",
+  "theme": "Sigles",
+  "question": "Que veut dire ufw ?",
+  "choix": [
+   "Uncomplicated Firewall",
+   "Ubuntu Firewall",
+   "Universal Filter Wall",
+   "User Firewall"
+  ],
+  "explication": "Une façade simple pour le pare-feu de Linux.",
+  "type": "choix"
+ },
+ {
+  "id": "m:rpo",
+  "theme": "Sigles",
+  "question": "Que mesure le RPO ?",
+  "choix": [
+   "La quantité de données qu'on accepte de perdre",
+   "Le temps pour tout remettre en marche",
+   "Le nombre de copies d'une sauvegarde",
+   "La vitesse de restauration"
+  ],
+  "explication": "Une sauvegarde par nuit donne un RPO d'un jour. Le temps de remise en marche, c'est le RTO.",
+  "type": "choix"
+ },
+ {
+  "id": "m:dns",
+  "theme": "Sigles",
+  "question": "Que veut dire DNS ?",
+  "choix": [
+   "Domain Name System",
+   "Data Network Service",
+   "Dynamic Name Server",
+   "Domain Number Standard"
+  ],
+  "explication": "L'annuaire qui traduit un nom en adresse.",
+  "type": "choix"
+ },
+ {
+  "id": "m:ss",
+  "theme": "Commandes",
+  "question": "Quelle commande montre les programmes qui écoutent sur un port ?",
+  "choix": [
+   "ss -tulpn",
+   "df -h",
+   "journalctl -f",
+   "chmod 600"
+  ],
+  "explication": "t : TCP, u : UDP, l : à l'écoute, p : programme, n : numéros.",
+  "type": "choix"
+ },
+ {
+  "id": "m:journalctl",
+  "theme": "Commandes",
+  "question": "Où lire le journal d'un service systemd ?",
+  "choix": [
+   "journalctl -u nom",
+   "systemctl enable nom",
+   "docker ps",
+   "crontab -l"
+  ],
+  "explication": "Avec -f, le journal défile en direct.",
+  "type": "choix"
+ },
+ {
+  "id": "m:df",
+  "theme": "Commandes",
+  "question": "Quelle commande montre la place restante sur les disques ?",
+  "choix": [
+   "df -h",
+   "du -sh",
+   "free -h",
+   "lsblk -f"
+  ],
+  "explication": "du mesure un dossier, df une partition entière, free la mémoire.",
+  "type": "choix"
+ },
+ {
+  "id": "m:compose",
+  "theme": "Commandes",
+  "question": "Que fait « docker compose up -d » ?",
+  "choix": [
+   "Crée ou met à jour les conteneurs, en arrière-plan",
+   "Efface les volumes",
+   "Télécharge une image sans la lancer",
+   "Affiche les journaux"
+  ],
+  "explication": "Seuls les conteneurs dont la recette a changé sont recréés.",
+  "type": "choix"
+ },
+ {
+  "id": "m:600",
+  "theme": "Commandes",
+  "question": "Que donne « chmod 600 .env » ?",
+  "choix": [
+   "Lecture et écriture pour le propriétaire seulement",
+   "Lecture pour tout le monde",
+   "Exécution pour le groupe",
+   "Aucun droit pour personne"
+  ],
+  "explication": "6 : lire et écrire, 0 : rien pour le groupe, 0 : rien pour les autres.",
+  "type": "choix"
+ }
+]
