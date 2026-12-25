@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
 <title>Learn</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
@@ -12,230 +13,428 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   :root {
-    --fond-page: #f5f6f8; --carte: #ffffff; --texte: #1f2430; --pale: #6b7280; --trait: #e3e6eb;
-    --accent: #4f6bed; --accent-texte: #ffffff; --bien: #1f9d55; --bien-fond: #e6f6ec; --mal: #d64545; --mal-fond: #fdecec;
-    --chaud: #e8590c;
+    color-scheme: light dark;
+    --bg: #f5f6f8; --carte: #ffffff; --encre: #1f2430; --pale: #5f6776; --trait: #e0e4ea; --code: #eef0f5;
+    --accueil: #4059d6; --accueil-encre: #ffffff; --accueil-fond: #e9edff; --bien: #187a43; --bien-fond: #e6f6ec; --mal: #c23a3a; --mal-fond: #fdecec;
+    --feu: #c94a08;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --fond-page: #111827; --carte: #1b2333; --texte: #e8ebf1; --pale: #9aa3b2; --trait: #2c3547;
-      --accent: #7189ff; --accent-texte: #0b1020; --bien: #4ad07f; --bien-fond: #16301f; --mal: #ff7070; --mal-fond: #3a1c1c;
-      --chaud: #ff8a3d;
+      --bg: #111827; --carte: #1b2333; --encre: #e8ebf1; --pale: #a3acbb; --trait: #2f394c; --code: #0c1220;
+      --accueil: #8b9fff; --accueil-encre: #0b1020; --accueil-fond: #222c4d; --bien: #4ad07f; --bien-fond: #16301f; --mal: #ff7f7f; --mal-fond: #3a1c1c;
+      --feu: #ff9550;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; background: var(--fond-page); color: var(--texte);
-    font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 560px; margin: 0 auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); min-height: 100dvh;
-    display: flex; flex-direction: column; }
-  h1 { font-size: 1.5rem; margin: 8px 0 16px; }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; background: var(--bg); color: var(--encre);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; min-height: 100dvh;
+    padding: calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  h1 { font-size: 1.5rem; line-height: 1.25; margin: 4px 0 14px; text-wrap: balance; }
+  h2 { font-size: 1.1rem; margin: 26px 0 10px; }
+  a { color: var(--accueil); }
   .cache { display: none !important; }
-  .badges { display: flex; gap: 10px; margin-bottom: 16px; }
-  .badge { flex: 1; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 12px; text-align: center; }
-  .badge b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-  .badge span { color: var(--pale); font-size: .85rem; }
-  .badge.chaud b { color: var(--chaud); }
-  button { font: inherit; cursor: pointer; border: 0; border-radius: 14px; }
-  .grand { width: 100%; padding: 16px; font-size: 1.15rem; font-weight: 700; background: var(--accent); color: var(--accent-texte);
-    box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, black); }
-  .grand:active { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 60%, black); }
-  .grand:disabled { opacity: .4; }
-  .second { width: 100%; padding: 14px; background: transparent; color: var(--accent); font-weight: 600; }
-  .info { color: var(--pale); font-size: .9rem; margin: 10px 0 18px; text-align: center; }
-  .themes { display: grid; gap: 8px; margin-top: 8px; }
-  .theme { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; text-align: left;
-    background: var(--carte); border: 1px solid var(--trait); padding: 12px 14px; color: var(--texte); }
-  .theme small { color: var(--pale); font-variant-numeric: tabular-nums; }
-  .barre { grid-column: 1 / -1; height: 8px; background: var(--trait); border-radius: 99px; overflow: hidden; display: flex; }
-  .barre i { display: block; height: 100%; }
-  .barre .o { background: var(--bien); } .barre .g { background: color-mix(in srgb, var(--bien) 35%, transparent); }
-  .haut { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .quitter { background: none; color: var(--pale); font-size: 1.6rem; padding: 0 6px; line-height: 1; }
-  .progression { flex: 1; height: 14px; background: var(--trait); border-radius: 99px; overflow: hidden; }
-  .progression i { display: block; height: 100%; width: 0; background: var(--bien); border-radius: 99px; transition: width .3s; }
-  .etiquette { display: inline-block; font-size: .8rem; color: var(--pale); border: 1px solid var(--trait); border-radius: 99px;
-    padding: 2px 10px; margin-bottom: 10px; }
-  .question { font-size: 1.25rem; font-weight: 650; margin: 0 0 18px; overflow-wrap: anywhere; }
-  .choix-liste { display: grid; gap: 10px; }
-  .choix { text-align: left; padding: 14px 16px; background: var(--carte); color: var(--texte); border: 2px solid var(--trait);
-    box-shadow: 0 3px 0 var(--trait); overflow-wrap: anywhere; min-height: 56px; }
-  .choix:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--trait); }
-  .choix.juste { border-color: var(--bien); background: var(--bien-fond); box-shadow: 0 3px 0 var(--bien); }
-  .choix.faux { border-color: var(--mal); background: var(--mal-fond); box-shadow: 0 3px 0 var(--mal); }
-  .choix:disabled { cursor: default; }
-  .retour { position: sticky; bottom: 0; margin: 18px -16px 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-    border-radius: 18px 18px 0 0; animation: monter .18s ease-out; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: 14px; }
+  :focus-visible { outline: 3px solid var(--accueil); outline-offset: 2px; }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; padding: 16px; }
+  .pale { color: var(--pale); font-size: .9rem; }
+  .grand { width: 100%; padding: 15px; font-size: 1.1rem; font-weight: 700; background: var(--accueil); color: var(--accueil-encre); }
+  .grand:active { opacity: .85; } .grand:disabled { opacity: .4; cursor: default; }
+  .second { width: 100%; padding: 13px; background: var(--accueil-fond); color: var(--accueil); font-weight: 650; }
+  .arriere { background: none; padding: 8px 0; color: var(--accueil); font-weight: 600; min-height: 44px; }
+
+  .badges { display: flex; gap: 10px; margin-bottom: 14px; }
+  .badge { flex: 1; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 10px; text-align: center; }
+  .badge b { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .badge span { color: var(--pale); font-size: .82rem; }
+  .badge.feu b { color: var(--feu); }
+  .champ { width: 100%; font: inherit; color: inherit; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+  .champ::placeholder { color: var(--pale); opacity: 1; }
+  .aujourdhui { margin-bottom: 12px; }
+  .aujourdhui h2 { margin: 2px 0 4px; font-size: 1.25rem; line-height: 1.3; }
+  .aujourdhui .grand { margin-top: 12px; }
+  .liste { display: grid; gap: 8px; }
+  .element { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center; text-align: left; width: 100%;
+    background: var(--carte); border: 1px solid var(--trait); padding: 12px 14px; min-height: 56px; }
+  .element .icone { font-size: 1.35rem; grid-row: span 2; width: 1.6em; text-align: center; }
+  .element b { font-weight: 650; overflow-wrap: anywhere; } .element small { color: var(--pale); font-variant-numeric: tabular-nums; }
+  .element .dessous { grid-column: 2 / -1; }
+  .barre { height: 7px; background: var(--trait); border-radius: 99px; overflow: hidden; display: flex; margin-top: 4px; }
+  .barre i { display: block; height: 100%; } .barre .o { background: var(--bien); } .barre .g { background: color-mix(in srgb, var(--bien) 35%, transparent); }
+  .no { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 700; background: var(--trait); color: var(--pale); grid-row: span 2; }
+  .no.finie { background: var(--bien); color: var(--carte); } .no.prochaine { background: var(--accueil); color: var(--accueil-encre); }
+  details.boite { background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; margin-top: 10px; }
+  details.boite > summary { padding: 13px 14px; cursor: pointer; font-weight: 600; }
+  details.boite > div { padding: 0 14px 14px; }
+
+  
+  .texte p { margin: 0 0 12px; } .texte ul, .texte ol { margin: 0 0 12px; padding-left: 1.3em; } .texte li { margin-bottom: 5px; }
+  .texte h2 { color: var(--accueil); margin: 24px 0 8px; }
+  code { font: .88em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+  pre { background: var(--code); border: 1px solid var(--trait); border-radius: 12px; padding: 12px; overflow-x: auto; margin: 0 0 12px; }
+  pre code { background: none; padding: 0; overflow-wrap: normal; font-size: .82rem; }
+  .tableau { overflow-x: auto; margin: 0 0 12px; } table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--trait); } th { color: var(--pale); font-weight: 600; }
+  .schema { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+  .schema i { font-style: normal; color: var(--pale); }
+  .bloc { border: 1.5px solid var(--trait); background: var(--carte); border-radius: 10px; padding: 6px 10px; font-size: .92rem; line-height: 1.35; }
+  .bloc.bien { border-color: var(--bien); background: var(--bien-fond); } .bloc.mal { border-color: var(--mal); background: var(--mal-fond); }
+  .texte .not { background: var(--accueil-fond); border-radius: 12px; padding: 10px 14px; }
+  .terme { border-bottom: 1px solid var(--trait); } .terme summary { cursor: pointer; padding: 10px 0; font-weight: 600; } .terme p { margin: 0 0 12px; }
+  .source { color: var(--pale); font-size: .85rem; margin: 18px 0; overflow-wrap: anywhere; }
+  .cote { display: flex; gap: 10px; margin-top: 10px; }
+
+  
+  .haut { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .quitter { background: none; color: var(--pale); font-size: 1.5rem; width: 44px; height: 44px; line-height: 1; margin-left: -10px; }
+  .avancement { flex: 1; height: 12px; background: var(--trait); border-radius: 99px; overflow: hidden; }
+  .avancement i { display: block; height: 100%; width: 0; background: var(--bien); border-radius: 99px; transition: width .3s; }
+  .etiquette { display: inline-block; font-size: .8rem; color: var(--pale); border: 1px solid var(--trait); border-radius: 99px; padding: 2px 10px; margin-bottom: 10px; }
+  .question { font-size: 1.16rem; font-weight: 620; margin: 0 0 16px; overflow-wrap: anywhere; }
+  .question p { margin: 0 0 10px; } .question pre { font-weight: 400; }
+  .reponses { display: grid; gap: 10px; }
+  .choix { text-align: left; padding: 13px 15px; background: var(--carte); border: 2px solid var(--trait); overflow-wrap: anywhere; min-height: 54px; }
+  .choix:disabled { cursor: default; color: inherit; }
+  .choix.juste { border-color: var(--bien); background: var(--bien-fond); } .choix.faux { border-color: var(--mal); background: var(--mal-fond); }
+  .choix.choisi { border-color: var(--accueil); background: var(--accueil-fond); }
+  .choix .ordre { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--trait); font-size: .85rem; font-weight: 700; margin-right: 10px; vertical-align: middle; }
+  .choix.choisi .ordre { background: var(--accueil); color: var(--accueil-encre); }
+  .retour { position: sticky; bottom: 0; margin: 18px -16px 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 70dvh; overflow-y: auto;
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--trait); animation: yuksel .18s ease-out; }
   .retour.bien { background: var(--bien-fond); } .retour.mal { background: var(--mal-fond); }
   .retour h3 { margin: 0 0 6px; } .retour.bien h3 { color: var(--bien); } .retour.mal h3 { color: var(--mal); }
-  .retour p { margin: 0 0 6px; overflow-wrap: anywhere; }
-  .retour .grand { margin-top: 6px; }
-  .retour.mal .grand { background: var(--mal); box-shadow: 0 4px 0 color-mix(in srgb, var(--mal) 60%, black); }
-  .retour.bien .grand { background: var(--bien); box-shadow: 0 4px 0 color-mix(in srgb, var(--bien) 60%, black); }
-  @keyframes monter { from { transform: translateY(30px); opacity: 0; } }
-  .fin { text-align: center; margin-top: 8vh; }
-  .fin h2 { margin: 8px 0; }
-  .fin .rangee { display: flex; gap: 10px; margin: 20px 0; }
-  .secouer { animation: secouer .35s; }
-  @keyframes secouer { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-  .note-reprise { color: var(--pale); font-size: .85rem; margin-bottom: 8px; }
-  .erreur { color: var(--mal); text-align: center; margin-top: 30vh; }
+  .retour p, .retour ol { margin: 0 0 8px; overflow-wrap: anywhere; } .retour ol { padding-left: 1.4em; }
+  .retour .source { margin: 0 0 10px; }
+  .retour .lien { background: none; padding: 6px 0; min-height: 44px; font-weight: 650; text-decoration: underline; }
+  @keyframes yuksel { from { transform: translateY(24px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .retour { animation: none; } .avancement i { transition: none; } }
+  .dernier { text-align: center; padding-top: 6vh; } .dernier .enorme { font-size: 3.6rem; }
+  .dernier .badges { margin: 20px 0; } .dernier .second { margin-top: 10px; }
+  dialog { width: min(680px, 100%); max-width: 100%; max-height: 92dvh; margin: auto auto 0; border: 0; border-radius: 18px 18px 0 0; background: var(--bg); color: inherit; padding: 0; }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  dialog .ic { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
 <main>
-  <!-- Accueil -->
-  <section id="principal">
-    <h1>Learn</h1>
+  <section id="accueil" class="cache">
+    <h1>Learn 🧠</h1>
+    <input class="champ" id="rechercheAccueil" type="search" placeholder="Chercher : port, volume…" aria-label="Chercher dans les leçons et les termes" enterkeyhint="search">
     <div class="badges">
-      <div class="badge chaud"><b id="serie">0</b><span>jours de suite</span></div>
-      <div class="badge"><b id="xp">0</b><span>XP</span></div>
-      <div class="badge"><b id="xpJour">0</b><span>XP aujourd’hui</span></div>
+      <div class="badge feu"><b id="suite">0</b><span>🔥 jours</span></div>
+      <div class="badge"><b id="xp">0</b><span>⭐ XP</span></div>
+      <div class="badge"><b id="nbLecons">0</b><span>📘 leçons</span></div>
     </div>
-    <button class="grand" id="debut">Commencer</button>
-    <p class="info" id="resume"></p>
-    <div class="themes" id="themes"></div>
+    <div class="carte aujourdhui" id="carteLecon">
+      <span class="pale" id="etiquetteLecon"></span>
+      <h2 id="titreDuJour">Chargement…</h2>
+      <span class="pale" id="infoDuJour"></span>
+      <button class="grand" id="commencerLecon">Commencer la leçon</button>
+    </div>
+    <button class="second" id="reviser">Réviser</button>
+    <h2>Sections</h2>
+    <div class="liste" id="sections"></div>
+    <details class="boite"><summary>Vocabulaire et commandes, par thème</summary><div>
+      <p class="pale" id="resume"></p><div class="liste" id="themes"></div></div></details>
+    <p><a href="#chercher/">📖 Tous les termes</a></p>
   </section>
 
-  <!-- Question -->
+  <section id="section" class="cache">
+    <button class="arriere" data-aller="">‹ Accueil</button>
+    <h1 id="nomSection"></h1>
+    <p class="pale" id="resumeSection"></p>
+    <div class="liste" id="lecons"></div>
+    <p><button class="second" id="reviserSection">Réviser cette section</button></p>
+  </section>
+
+  <section id="lecon" class="cache">
+    <button class="arriere" id="retourLecon"></button>
+    <h1 id="titreLecon"></h1>
+    <p class="pale" id="infoLecon"></p>
+    <div class="texte" id="corpsLecon"></div>
+    <button class="grand" id="versQuestions"></button>
+    <div class="cote"><button class="second" id="leconAvant">‹ Précédente</button><button class="second" id="leconApres">Suivante ›</button></div>
+  </section>
+
+  <section id="chercher" class="cache">
+    <button class="arriere" data-aller="">‹ Accueil</button>
+    <input class="champ" id="recherche" type="search" placeholder="Chercher : port, volume…" aria-label="Chercher dans les leçons et les termes" enterkeyhint="search">
+    <div id="trouveLecons"></div>
+    <div id="trouveTermes"></div>
+  </section>
+
   <section id="jeu" class="cache">
     <div class="haut">
       <button class="quitter" id="quitter" aria-label="Quitter">✕</button>
-      <div class="progression"><i id="barre"></i></div>
+      <div class="avancement"><i id="barre"></i></div>
     </div>
-    <div id="noteReprise" class="note-reprise cache">Vous venez de la manquer</div>
+    <div id="noteReprise" class="pale cache">🔁 Une erreur de tout à l'heure</div>
     <span class="etiquette" id="etiquette"></span>
-    <p class="question" id="question"></p>
-    <div class="choix-liste" id="choix-liste"></div>
-    <div class="retour cache" id="retour">
-      <h3 id="retourTitre"></h3>
-      <p id="retourTexte"></p>
+    <div class="question" id="question"></div>
+    <div class="reponses" id="reponses"></div>
+    <div class="retour cache" id="retour" aria-live="polite">
+      <h3 id="titreRetour"></h3>
+      <div id="texteRetour"></div>
+      <p class="source" id="sourceRetour"></p>
+      <button class="lien" id="leconRetour"></button>
       <button class="grand" id="continuer">Continuer</button>
     </div>
   </section>
 
-  <!-- Fin de partie -->
-  <section id="fin" class="cache fin">
-    <h2 id="finTitre">Partie finie</h2>
-    <div class="rangee">
-      <div class="badge"><b id="finJustes">0</b><span>justes</span></div>
-      <div class="badge"><b id="finXp">0</b><span>+XP</span></div>
-      <div class="badge chaud"><b id="finSerie">0</b><span>jours de suite</span></div>
+  <section id="dernier" class="cache dernier">
+    <div class="enorme" id="emojiFin">🎉</div>
+    <h1 id="titreFin">Série finie !</h1>
+    <div class="badges">
+      <div class="badge"><b id="justesFin">0</b><span>justes</span></div>
+      <div class="badge"><b id="xpFin">0</b><span>+XP</span></div>
+      <div class="badge feu"><b id="suiteFin">0</b><span>🔥 jours</span></div>
     </div>
-    <button class="grand" id="encore">Dix questions de plus</button>
+    <button class="grand" id="encore"></button>
     <button class="second" id="retourAccueil">Accueil</button>
   </section>
 </main>
+<dialog id="fenetre"><div class="ic"><button class="arriere" id="fermerFenetre">‹ Retour à la question</button><h1 id="titreFenetre"></h1><div class="texte" id="texteFenetre"></div></div></dialog>
 
 <script>
 const $ = (id) => document.getElementById(id);
+const ECRANS = ["accueil", "section", "lecon", "chercher", "jeu", "dernier"];
+const NOM_TYPE = { erreur: "Trouve l'erreur", completer: "Complète la commande", situation: "Que ferais-tu ?", ordonner: "Dans l'ordre", entretien: "Question d'entretien" };
 const api = async (chemin, corps) => {
   const r = await fetch(chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {});
-  if (!r.ok) throw new Error(`${chemin}: ${r.status}`);
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `${chemin}: ${r.status}`);
   return r.json();
 };
-const montrer = (id) => ["principal", "jeu", "fin"].forEach((s) => $(s).classList.toggle("cache", s !== id));
+const injoignable = (e) => e instanceof TypeError ? "⚠️ Le serveur ne répond pas." : "⚠️ " + e.message;
+const afficher = (id) => { ECRANS.forEach((s) => $(s).classList.toggle("cache", s !== id)); scrollTo(0, 0); };
+const aller = (chemin) => { if (location.hash.slice(1) === chemin) router(); else location.hash = chemin; };
+// Fabrique d'éléments : les textes passent par textContent. innerHTML ne sert qu'au contenu déjà échappé par generer.py.
+const el = (nom, props = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), props); e.append(...enfants); return e; };
 
-let file = [], total = 0, faites = 0, justes = 0, gagnes = 0, themeActif = null, actuelle = null;
-const enregistrees = new Set();   // questions déjà enregistrées dans cette partie
-
-async function accueil() {
-  montrer("principal");
+/* ---- Écrans ---- */
+async function router() {
+  if ($("fenetre").open) $("fenetre").close();
+  const [ecran, ...reste] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const valeur = reste.join("/");
   try {
-    const d = await api("/api/etat");
-    $("serie").textContent = d.serie; $("xp").textContent = d.xp; $("xpJour").textContent = d.aujourdhui.xp;
-    $("resume").textContent = `${d.sues} sur ${d.total} sues, ${d.a_revoir} à revoir, ${d.aujourdhui.parties} partie(s) aujourd’hui`;
-    $("themes").innerHTML = "";
-    for (const k of d.themes) {
-      const b = document.createElement("button");
-      b.className = "theme";
-      const o = (100 * k.sues / k.total).toFixed(1), g = (100 * (k.vues - k.sues) / k.total).toFixed(1);
-      b.innerHTML = `<span></span><small>${k.sues}/${k.total}</small><div class="barre"><i class="o" style="width:${o}%"></i><i class="g" style="width:${g}%"></i></div>`;
-      b.firstChild.textContent = k.theme;
-      b.onclick = () => commencer(k.theme);
-      $("themes").append(b);
-    }
-  } catch (e) { $("resume").textContent = "Serveur injoignable : " + e.message; }
+    if (ecran === "section") await ecranSection(valeur);
+    else if (ecran === "lecon") await ecranLecon(valeur);
+    else if (ecran === "chercher") await ecranRecherche(valeur);
+    else if (ecran === "question" && file.length + faites) afficher("jeu");
+    else await ecranAccueil();
+  } catch (e) { if (ecran) { location.hash = ""; } $("titreDuJour").textContent = injoignable(e); afficher("accueil"); }
 }
 
-async function commencer(theme = null) {
-  themeActif = theme;
-  const t = await api("/api/partie" + (theme ? "?theme=" + encodeURIComponent(theme) : ""));
-  file = t.questions.map((s) => ({ ...s, reprise: false }));
-  total = file.length; faites = 0; justes = 0; gagnes = 0; enregistrees.clear();
-  montrer("jeu"); suivante();
+async function ecranAccueil() {
+  afficher("accueil");
+  const d = await api("/api/etat"), s = d.lecon.suivante;
+  $("suite").textContent = d.suite; $("xp").textContent = d.xp; $("nbLecons").textContent = `${d.lecon.finies}/${d.lecon.total}`;
+  $("etiquetteLecon").textContent = !s ? "" : d.lecon.aujourdhui ? `✅ Leçons finies aujourd'hui : ${d.lecon.aujourdhui}. La suivante, si tu veux :` : "La leçon du jour";
+  $("titreDuJour").textContent = s ? s.titre : "Toutes les leçons sont finies 🏆";
+  $("infoDuJour").textContent = s ? `${s.icone} ${s.section_nom} · environ ${s.minutes} minutes` : "Les révisions gardent tout en mémoire.";
+  $("commencerLecon").classList.toggle("cache", !s); $("commencerLecon").onclick = () => aller("lecon/" + s.id);
+  $("reviser").textContent = d.a_revoir ? `Réviser (${d.a_revoir} en attente)` : "Réviser (10 questions)";
+  $("sections").replaceChildren(...d.sections.map((b) => {
+    const o = el("button", { className: "element", onclick: () => aller("section/" + b.id) },
+      el("span", { className: "icone", textContent: b.icone }), el("b", { textContent: b.nom }), el("small", { textContent: `${b.finies}/${b.total}` }));
+    const i = el("i", { className: "o" }); i.style.width = (b.total ? 100 * b.finies / b.total : 0) + "%";
+    o.append(el("span", { className: "dessous" }, el("small", { textContent: b.resume }), el("div", { className: "barre" }, i)));
+    return o;
+  }));
+  $("resume").textContent = `${d.acquises} / ${d.total_questions} questions acquises · aujourd'hui : ${d.aujourdhui.series} série(s), ${d.aujourdhui.xp} XP`;
+  $("themes").replaceChildren(...d.themes.map((k) => {
+    const o = el("i", { className: "o" }), g = el("i", { className: "g" });
+    o.style.width = 100 * k.acquises / k.total + "%"; g.style.width = 100 * (k.vues - k.acquises) / k.total + "%";
+    return el("button", { className: "element", onclick: () => lancerSerie({ theme: k.theme }) }, el("span"), el("b", { textContent: k.theme }),
+      el("small", { textContent: `${k.acquises}/${k.total}` }), el("div", { className: "barre dessous" }, o, g));
+  }));
 }
 
+const ligneLecon = (d, i, prochaine, dessous) => el("button", { className: "element", onclick: () => aller("lecon/" + d.id) },
+  el("span", { className: "no" + (d.finie ? " finie" : prochaine ? " prochaine" : ""), textContent: d.finie ? "✓" : i }),
+  el("b", { textContent: d.titre }), el("small", { textContent: d.minutes + " min" }), ...(dessous ? [el("small", { className: "dessous", textContent: dessous })] : []));
+
+async function ecranSection(id) {
+  const b = await api("/api/section/" + encodeURIComponent(id));
+  $("nomSection").textContent = `${b.icone} ${b.nom}`; $("resumeSection").textContent = b.resume;
+  const premiere = b.lecons.findIndex((d) => !d.finie);
+  $("lecons").replaceChildren(...b.lecons.map((d, i) => ligneLecon(d, i + 1, i === premiere)));
+  $("reviserSection").disabled = !b.lecons.some((d) => d.finie); $("reviserSection").classList.toggle("cache", $("reviserSection").disabled);
+  $("reviserSection").onclick = () => lancerSerie({ section: id });
+  afficher("section");
+}
+
+function texteLecon(d) {
+  const p = d.parties.flatMap((x) => [el("h2", { textContent: x.titre }), el("div", { innerHTML: x.html })]);
+  if (d.termes.length) p.push(el("h2", { textContent: "Termes" }), ...d.termes.map((t) =>
+    el("details", { className: "terme" }, el("summary", { textContent: t.nom }), el("p", { textContent: t.sens }))));
+  p.push(el("p", { className: "source", textContent: "📓 Source : " + d.source.join(" · ") }));
+  return p;
+}
+
+async function ecranLecon(id) {
+  const d = await api("/api/lecon/" + encodeURIComponent(id));
+  $("retourLecon").textContent = `‹ ${d.section.nom}`; $("retourLecon").onclick = () => aller("section/" + d.section.id);
+  $("titreLecon").textContent = d.titre;
+  $("infoLecon").textContent = `Leçon ${d.no} / ${d.total} · environ ${d.minutes} minutes${d.finie ? " · ✅ finie" : ""}`;
+  $("corpsLecon").replaceChildren(...texteLecon(d));
+  $("versQuestions").textContent = `Passer aux questions (${d.questions.length})`;
+  $("versQuestions").onclick = () => lancerQuestions(d.questions, { lecon: d });
+  for (const [b, k] of [["leconAvant", d.precedent], ["leconApres", d.suivant]]) { $(b).disabled = !k; $(b).style.visibility = k ? "" : "hidden"; $(b).onclick = () => aller("lecon/" + k); }
+  afficher("lecon");
+}
+
+let minuterie;
+async function ecranRecherche(q) {
+  afficher("chercher");
+  if ($("recherche").value !== q) $("recherche").value = q;
+  const r = await api("/api/chercher?q=" + encodeURIComponent(q));
+  if ($("recherche").value !== q) return;   // une lettre de plus a été tapée entre-temps
+  $("trouveLecons").replaceChildren(...(r.lecons.length ? [el("h2", { textContent: "Leçons" }), el("div", { className: "liste" }, ...r.lecons.map((d) => ligneLecon(d, "📘", false, d.section_nom)))] : []));
+  $("trouveTermes").replaceChildren(el("h2", { textContent: q ? "Termes" : `Tous les termes (${r.termes.length})` }), ...(r.termes.length ? r.termes.map((t) =>
+    el("details", { className: "terme" }, el("summary", { textContent: t.nom }), el("p", { textContent: t.sens }),
+      ...(t.lecon ? [el("p", {}, el("a", { href: "#lecon/" + t.lecon, textContent: "La leçon ›" }))] : []))) : [el("p", { className: "pale", textContent: "Aucun résultat." })]));
+}
+const saisie = (q) => { clearTimeout(minuterie); minuterie = setTimeout(() => { history.replaceState(null, "", "#chercher/" + encodeURIComponent(q)); ecranRecherche(q).catch(() => {}); }, 180); };
+
+/* ---- Questions ---- */
+let file = [], total = 0, faites = 0, justes1 = 0, gagnes = 0, actuelle = null, selection = [], contexte = {};
+const repondues = new Set();   // seule la première réponse d'une série est enregistrée
+
+async function lancerSerie(options = {}) {
+  try {
+    const t = await api("/api/serie?" + new URLSearchParams(options));
+    lancerQuestions(t.questions, { options });
+  } catch (e) { alert(injoignable(e)); }
+}
+function lancerQuestions(questions, b) {
+  contexte = b; file = questions.map((s) => ({ ...s, reprise: false }));
+  total = file.length; faites = justes1 = gagnes = 0; actuelle = null; repondues.clear();
+  if (location.hash !== "#question") history.pushState(null, "", "#question");
+  afficher("jeu"); suivante();
+}
 function suivante() {
-  if (!file.length) return terminer();
-  actuelle = file.shift();
-  $("barre").style.width = (100 * faites / total) + "%";
-  $("etiquette").textContent = actuelle.theme;
-  $("question").textContent = actuelle.question;
-  $("noteReprise").classList.toggle("cache", !actuelle.reprise);
+  if (!file.length) return finSerie();
+  const s = actuelle = file.shift(); selection = [];
+  $("barre").style.width = 100 * faites / total + "%";
+  $("etiquette").textContent = [NOM_TYPE[s.type], s.theme].filter(Boolean).join(" · ");
+  if (s.html) $("question").innerHTML = s.question; else $("question").textContent = s.question;
+  $("noteReprise").classList.toggle("cache", !s.reprise);
   $("retour").classList.add("cache");
-  $("choix-liste").innerHTML = "";
-  actuelle.choix.forEach((texte, i) => {
-    const b = document.createElement("button");
-    b.className = "choix"; b.textContent = texte;
-    b.onclick = () => choisir(i);
-    $("choix-liste").append(b);
+  $("reponses").replaceChildren();
+  if (s.type === "ordonner") dessinerOrdre();
+  else if (s.type === "entretien") {
+    $("reponses").append(el("p", { className: "pale", textContent: "Réponds d'abord à voix haute, puis compare." }),
+      el("button", { className: "grand", textContent: "Montrer un exemple", onclick: montrerReponse }));
+  } else s.choix.forEach((m, i) => {
+    const b = el("button", { className: "choix", onclick: () => choisir(i) });
+    if (s.html) b.innerHTML = m; else b.textContent = m;
+    $("reponses").append(b);
   });
+  scrollTo(0, 0);
 }
-
+function noter(juste) {
+  if (repondues.has(actuelle.id)) return;
+  repondues.add(actuelle.id);
+  api("/api/reponse", { question_id: actuelle.id, juste }).catch(() => { $("sourceRetour").textContent = "⚠️ Pas de connexion : réponse non enregistrée"; });
+  if (juste) { justes1++; gagnes += 10; }
+}
 function choisir(i) {
-  const juste = i === actuelle.juste;
-  const boutons = [...$("choix-liste").children];
-  boutons.forEach((b) => (b.disabled = true));
-  boutons[actuelle.juste].classList.add("juste");
-  if (!juste) { boutons[i].classList.add("faux"); boutons[i].classList.add("secouer"); navigator.vibrate?.(80); }
-  // Seule la première réponse compte ; une question manquée revient en fin de partie, sans points
-  if (!enregistrees.has(actuelle.id)) {
-    enregistrees.add(actuelle.id);
-    api("/api/reponse", { question_id: actuelle.id, juste: juste }).catch(() => {});
-    if (juste) { justes++; gagnes += 10; }
-  }
-  if (juste) faites++;
-  else file.push(melanger({ ...actuelle, reprise: true }));
-  const g = $("retour");
-  g.className = "retour " + (juste ? "bien" : "mal");
-  $("retourTitre").textContent = juste ? "Juste" : "La bonne réponse";
-  $("retourTexte").textContent = juste ? actuelle.explication : `${actuelle.choix[actuelle.juste]}. ${actuelle.explication}`;
-  $("continuer").textContent = "Continuer";
-  $("continuer").focus({ preventScroll: true });
-  g.scrollIntoView({ behavior: "smooth", block: "end" });
+  const s = actuelle, juste = i === s.juste, b = [...$("reponses").children];
+  b.forEach((x) => (x.disabled = true)); b[s.juste].classList.add("juste");
+  if (!juste) b[i].classList.add("faux");
+  const partie = [];
+  if (!juste && s.raisons?.[i]) partie.push(el("p", { innerHTML: "<b>Ta réponse :</b> " + s.raisons[i] }));
+  if (!juste && !s.html) partie.push(el("p", {}, el("b", { textContent: s.choix[s.juste] })));
+  partie.push(s.html ? el("div", { innerHTML: s.explication }) : el("p", { textContent: s.explication }));
+  resultat(juste, partie);
 }
-
-function melanger(s) {   // on retient le contenu, pas la position
-  const texteJuste = s.choix[s.juste];
-  s.choix = [...s.choix].sort(() => Math.random() - 0.5);
-  s.juste = s.choix.indexOf(texteJuste);
+function dessinerOrdre() {
+  const s = actuelle;
+  $("reponses").replaceChildren(el("p", { className: "pale", textContent: "Touche les étapes dans l'ordre. Une erreur ? Touche encore une fois pour retirer." }), ...s.etapes.map((m, i) => {
+    const rang = selection.indexOf(i);
+    const b = el("button", { className: "choix" + (rang >= 0 ? " choisi" : ""), onclick: () => { rang >= 0 ? selection.splice(rang, 1) : selection.push(i); dessinerOrdre(); } });
+    b.innerHTML = `<span class="ordre">${rang >= 0 ? rang + 1 : ""}</span>${m}`;
+    return b;
+  }), el("button", { className: "grand", textContent: "Vérifier", disabled: selection.length < s.etapes.length, onclick: verifierOrdre }));
+}
+function verifierOrdre() {
+  const s = actuelle, juste = selection.every((g, rang) => s.ordre[g] === rang);
+  $("reponses").querySelectorAll("button").forEach((x) => (x.disabled = true));
+  const correct = s.etapes.map((m, i) => [s.ordre[i], m]).sort((a, b) => a[0] - b[0]);
+  $("reponses").lastChild.remove();
+  resultat(juste, [...(juste ? [] : [el("ol", { innerHTML: correct.map((x) => `<li>${x[1]}</li>`).join("") })]), el("div", { innerHTML: s.explication })]);
+}
+function montrerReponse() {
+  const finir = (bien) => { noter(bien); faites++; suivante(); };
+  $("reponses").replaceChildren(el("div", { className: "carte texte", innerHTML: actuelle.explication }),
+    el("button", { className: "grand", textContent: "J'ai su l'expliquer", onclick: () => finir(true) }),
+    el("button", { className: "second", textContent: "À retravailler", onclick: () => finir(false) }));
+}
+function resultat(juste, parties) {
+  const s = actuelle;
+  $("sourceRetour").textContent = s.source ? "📓 " + s.source : "";
+  noter(juste);
+  if (juste) faites++;
+  else { navigator.vibrate?.(80); file.push(melanger({ ...s, reprise: true })); }
+  $("retour").className = "retour " + (juste ? "bien" : "mal");
+  $("titreRetour").textContent = juste ? ["Parfait ! ✨", "Juste ! 👏", "Bravo ! 💪", "Exact ! ✅"][Math.floor(Math.random() * 4)] : "La bonne réponse :";
+  $("texteRetour").replaceChildren(...parties);
+  $("leconRetour").classList.toggle("cache", !s.lecon);
+  if (s.lecon) { $("leconRetour").textContent = "📘 Revoir la leçon : " + s.lecon.titre; $("leconRetour").onclick = () => ouvrirFenetre(s.lecon.id); }
+  $("continuer").focus({ preventScroll: true });
+  $("retour").scrollIntoView({ block: "end" });
+}
+async function ouvrirFenetre(id) {
+  try {
+    const d = contexte.lecon?.id === id ? contexte.lecon : await api("/api/lecon/" + encodeURIComponent(id));
+    $("titreFenetre").textContent = d.titre; $("texteFenetre").replaceChildren(...texteLecon(d));
+    $("fenetre").showModal(); $("fenetre").scrollTop = 0;
+  } catch (e) { alert(injoignable(e)); }
+}
+function melanger(s) {   // les places changent : on retient le contenu, pas la position
+  if (s.type === "entretien") return s;
+  const nom = s.type === "ordonner" ? ["etapes", "ordre"] : ["choix", "raisons"].filter((a) => s[a]);
+  const ordre = s[nom[0]].map((_, i) => i); 
+  do { for (let i = ordre.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ordre[i], ordre[j]] = [ordre[j], ordre[i]]; } }
+  while (s.type === "ordonner" && ordre.every((x, i) => s.ordre[x] === i));
+  for (const a of nom) s[a] = ordre.map((i) => s[a][i]);
+  if (s.juste !== undefined) s.juste = ordre.indexOf(s.juste);
   return s;
 }
-
-async function terminer() {
+let enCours = false;
+async function finSerie() {
+  if (enCours) return;            // deux appuis sur « Continuer » ne comptent pas deux séries
+  enCours = true;
   $("barre").style.width = "100%";
-  let d = null;
-  try { d = await api("/api/partie-finie", {}); } catch {}
-  gagnes += 20;
-  const taux = justes / total;
-  $("finTitre").textContent = taux === 1 ? "Sans faute" : taux >= .7 ? "Bonne partie" : "Cela viendra en révisant";
-  $("finJustes").textContent = `${justes}/${total}`;
-  $("finXp").textContent = gagnes;
-  $("finSerie").textContent = d ? d.serie : "?";
-  montrer("fin");
+  const lecon = contexte.lecon; let d = null;
+  try { d = await api("/api/fin-serie", lecon ? { lecon: lecon.id } : {}); } catch {}
+  const taux = justes1 / total;
+  $("emojiFin").textContent = taux === 1 ? "🏆" : taux >= .7 ? "🎉" : "💪";
+  $("titreFin").textContent = !d ? "⚠️ Pas de connexion, série non enregistrée" : lecon ? "Leçon finie !" : taux === 1 ? "Sans faute !" : taux >= .7 ? "Belle série !" : "Ça va rentrer en révisant !";
+  $("justesFin").textContent = `${justes1}/${total}`; $("xpFin").textContent = d ? gagnes + 20 : gagnes; $("suiteFin").textContent = d ? d.suite : "?";
+  const apres = lecon && d?.lecon.suivante;
+  $("encore").textContent = apres ? "Leçon suivante : " + apres.titre : lecon ? "Réviser" : "Continuer (10 questions)";
+  $("encore").onclick = () => apres ? aller("lecon/" + apres.id) : lancerSerie(contexte.options);
+  file = []; faites = 0; history.replaceState(null, "", "#fin");
+  afficher("dernier"); enCours = false;
 }
 
-$("debut").onclick = () => commencer();
+$("reviser").onclick = () => lancerSerie();
 $("continuer").onclick = suivante;
-$("quitter").onclick = accueil;
-$("encore").onclick = () => commencer(themeActif);
-$("retourAccueil").onclick = accueil;
+$("quitter").onclick = () => { const d = contexte.lecon; file = []; faites = 0; aller(d ? "lecon/" + d.id : ""); };
+$("retourAccueil").onclick = () => aller("");
+$("fermerFenetre").onclick = () => $("fenetre").close();
+document.querySelectorAll("[data-aller]").forEach((b) => (b.onclick = () => aller(b.dataset.aller)));
+$("recherche").oninput = (e) => saisie(e.target.value.trim());
+$("rechercheAccueil").onkeydown = (e) => { if (e.key === "Enter" && e.target.value.trim()) { const q = e.target.value.trim(); e.target.value = ""; aller("chercher/" + encodeURIComponent(q)); } };
 document.addEventListener("keydown", (e) => {
-  if ($("jeu").classList.contains("cache")) return;
-  if (!$("retour").classList.contains("cache") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); suivante(); }
-  else if ($("retour").classList.contains("cache") && "1234".includes(e.key)) choisir(+e.key - 1);
+  if ($("jeu").classList.contains("cache") || $("fenetre").open || e.target.closest?.("button:not(#continuer), a")) return;
+  if (!$("retour").classList.contains("cache")) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); suivante(); } }
+  else if (actuelle?.choix && +e.key >= 1 && +e.key <= actuelle.choix.length) choisir(+e.key - 1);
 });
-accueil();
+addEventListener("hashchange", router);
+router();
 </script>
 </body>
 </html>

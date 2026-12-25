@@ -1,0 +1,14 @@
+Un fichier = une section, ou la suite d'une section (l'ordre des fichiers donne l'ordre des leçons).
+
+# section: identifiant | icône | Nom | résumé
+## lecon: identifiant | Titre              l'identifiant ne change JAMAIS : la progression y est attachée
+source: d'où vient l'histoire
+terme: Port; Nouveau terme = son sens      sans « = », le sens vient de glossaire.md
+### Que s'est-il passé ?   ### Pourquoi ?   ### Comment ça marche ?   ### La vraie commande   ### À dire en entretien
+Texte : paragraphes, « - » listes, « 1. » listes numérotées, | tableaux |, > remarques, ``` code, ```schema (A -> + bien -> ! mal)
+
+? choix a | question        types : choix, completer, erreur, situation (réponses) · ordonner (1. 2. 3.) · entretien (seulement = )
++ la bonne réponse
+- une mauvaise réponse :: pourquoi elle est fausse
+= l'explication
+Une nouvelle question prend une nouvelle lettre ; une lettre utilisée ne change plus.

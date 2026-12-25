@@ -1,0 +1,306 @@
+[
+ {
+  "id": "serveur",
+  "icone": "🖥️",
+  "nom": "Serveur",
+  "resume": "Conteneurs, pare-feu, sauvegarde, surveillance",
+  "lecons": [
+   {
+    "id": "conteneur-et-donnees",
+    "section": "serveur",
+    "titre": "Le conteneur part, les données restent",
+    "source": [
+     "homelab, README (Docker Compose)"
+    ],
+    "termes": [
+     {
+      "nom": "Conteneur",
+      "sens": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent."
+     },
+     {
+      "nom": "Volume",
+      "sens": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur."
+     },
+     {
+      "nom": "Docker Compose",
+      "sens": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès."
+     },
+     {
+      "nom": "Image",
+      "sens": "Le modèle figé à partir duquel on crée un conteneur."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p>Mettre à jour une application sur mon serveur, c'est <b>supprimer son conteneur</b> et en créer un autre. Dit comme ça, c'est inquiétant. Pourtant rien ne se perd.</p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p>Un conteneur est jetable. Ce qui compte vit ailleurs, dans un <b>volume</b> : un dossier que Docker garde de côté.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"schema\"><span class=\"bloc\">Image 1.0</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Conteneur</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Volume</span></div><div class=\"schema\"><span class=\"bloc\">Image 1.1</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Nouveau conteneur</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Le même volume</span></div><p>L'image est la recette, le conteneur est le plat, le volume est le placard. On refait le plat, on ne vide pas le placard.</p>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>docker compose pull\ndocker compose up -d</code></pre><ul><li><code>pull</code> télécharge l'image écrite dans le fichier.</li><li><code>up -d</code> compare : si l'image a changé, le conteneur est recréé avec le même volume.</li><li>La version est écrite en toutes lettres (<code>3.7.5</code>, jamais <code>latest</code>) : c'est moi qui décide du jour de la mise à jour.</li></ul>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">Mes services sont décrits dans des fichiers Compose, avec des versions fixes. Une mise à jour recrée le conteneur, les données restent dans un volume, et je sauvegarde ce volume chaque nuit.</p>"
+     }
+    ],
+    "questions": [
+     "s:conteneur-et-donnees:a",
+     "s:conteneur-et-donnees:b",
+     "s:conteneur-et-donnees:c"
+    ],
+    "minutes": 2
+   },
+   {
+    "id": "actif-ne-veut-pas-dire",
+    "section": "serveur",
+    "titre": "« Actif » ne veut pas dire « protège »",
+    "source": [
+     "homelab, docs/lessons-learned.md, n° 1"
+    ],
+    "termes": [
+     {
+      "nom": "Pare-feu",
+      "sens": "Le gardien qui décide qui peut frapper à quelle porte."
+     },
+     {
+      "nom": "Port",
+      "sens": "Une porte numérotée d’une machine ; chaque service écoute derrière la sienne."
+     },
+     {
+      "nom": "systemd",
+      "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p><code>systemctl is-active ufw</code> répondait <code>active</code>. J'en ai conclu que le pare-feu filtrait. <code>sudo ufw status</code> répondait <code>inactive</code> : <b>rien n'était filtré.</b></p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p>Les deux commandes ne posent pas la même question. La première demande si le service a bien démarré. La seconde demande si les règles sont appliquées.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"tableau\"><table><tr><th>Commande</th><th>Ce qu'elle dit vraiment</th></tr><tr><td><code>systemctl is-active ufw</code></td><td>le service qui charge les règles s'est lancé</td></tr><tr><td><code>sudo ufw status</code></td><td>le filtrage est actif, avec telles règles</td></tr></table></div>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>sudo ufw default deny incoming\nsudo ufw allow in on tailscale0 to any port 22 proto tcp\nsudo ufw enable\nsudo ufw status verbose</code></pre><ul><li>Tout ce qui entre est refusé, sauf ce qui est écrit.</li><li>SSH n'est ouvert que sur l'interface du réseau privé.</li><li>La dernière ligne est la seule preuve.</li></ul><p class=\"remarque\">Avant <code>enable</code>, vérifier que la règle SSH existe. Sinon on se ferme la porte à soi-même.</p>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">J'ai appris à vérifier la chose elle-même, pas un indicateur voisin. Un service « actif » n'est pas une preuve que le pare-feu filtre.</p>"
+     }
+    ],
+    "questions": [
+     "s:actif-ne-veut-pas-dire:a",
+     "s:actif-ne-veut-pas-dire:b",
+     "s:actif-ne-veut-pas-dire:c"
+    ],
+    "minutes": 2
+   },
+   {
+    "id": "panne-silencieuse",
+    "section": "serveur",
+    "titre": "La tâche qui échouait en silence",
+    "source": [
+     "homelab, docs/lessons-learned.md, n° 3"
+    ],
+    "termes": [
+     {
+      "nom": "systemd",
+      "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe."
+     },
+     {
+      "nom": "OnFailure",
+      "sens": "La ligne systemd qui dit quoi lancer quand une tâche échoue."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p>Une tâche de nuit a échoué <b>chaque nuit pendant deux semaines</b>. Personne ne l'a su.</p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p>Ma surveillance demandait « est-ce que c'est allumé ? ». Une tâche planifiée n'est ni allumée ni éteinte : elle passe, et elle réussit ou non. Personne ne posait la deuxième question.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"schema\"><span class=\"bloc\">Tâche</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Réussie</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Rien à dire</span></div><div class=\"schema\"><span class=\"bloc\">Tâche</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">Échouée</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">OnFailure</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Message sur le téléphone</span></div><p>La cause elle-même tenait en deux signes. Une option acceptait plusieurs valeurs et avalait le texte qui suivait. <code>--</code> veut dire : <b>les options s'arrêtent ici.</b></p>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>[Unit]\nDescription=Sauvegarde de nuit\nOnFailure=notify-failure@%n.service</code></pre><ul><li><code>OnFailure=</code> : le service à lancer en cas d'échec.</li><li><code>%n</code> : le nom de la tâche, pour savoir laquelle a échoué.</li></ul>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">Je surveille le résultat des tâches planifiées, pas seulement la disponibilité des services. Chaque tâche a une alerte en cas d'échec.</p>"
+     }
+    ],
+    "questions": [
+     "s:panne-silencieuse:a",
+     "s:panne-silencieuse:b",
+     "s:panne-silencieuse:c"
+    ],
+    "minutes": 2
+   },
+   {
+    "id": "sauvegarde-restauree",
+    "section": "serveur",
+    "titre": "Une sauvegarde qu'on n'a pas restaurée n'existe pas encore",
+    "source": [
+     "homelab, docs/lessons-learned.md, n° 7 et 8"
+    ],
+    "termes": [
+     {
+      "nom": "restic",
+      "sens": "Un outil de sauvegarde qui chiffre, et n'écrit jamais deux fois le même morceau."
+     },
+     {
+      "nom": "3-2-1",
+      "sens": "Trois copies, sur deux supports, dont une hors de la maison."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p>J'ai reconstruit tout le serveur dans une machine virtuelle vide, seulement avec mes sauvegardes et mes notes : <b>3 h 15, et douze manques</b> trouvés dans la procédure.</p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p>Tant qu'on ne restaure pas, on ne connaît que la moitié de l'histoire : les fichiers partent bien. Un audit a trouvé pire ensuite. Des dossiers créés <b>après</b> le script n'étaient dans aucune sauvegarde.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"schema\"><span class=\"bloc\">Serveur</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Copie locale</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Deuxième disque</span></div><div class=\"schema\"><span class=\"bloc\">Copie locale</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Hors de la maison, chiffrée</span></div><p>Chaque copie répond à une peur : l'erreur de manipulation, le disque qui meurt, l'incendie ou le vol.</p>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>restic backup /backup/latest --tag daily\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 2 --prune\nrestic check --read-data-subset=5%</code></pre><ul><li><code>forget</code> choisit les versions à garder.</li><li><code>check --read-data-subset</code> relit vraiment une partie des données.</li><li>Le vrai test reste <code>restic restore</code>, puis comparer avec l'original.</li></ul>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">J'applique la règle 3-2-1 et je teste la restauration. J'ai reconstruit mon serveur à partir des sauvegardes en 3 h 15 et corrigé les douze points qui manquaient.</p>"
+     }
+    ],
+    "questions": [
+     "s:sauvegarde-restauree:a",
+     "s:sauvegarde-restauree:b",
+     "s:sauvegarde-restauree:c"
+    ],
+    "minutes": 2
+   }
+  ]
+ },
+ {
+  "id": "scripts",
+  "icone": "📜",
+  "nom": "Scripts",
+  "resume": "Petites erreurs, grandes conséquences",
+  "lecons": [
+   {
+    "id": "set-e",
+    "section": "scripts",
+    "titre": "La petite erreur qui annulait toute la nuit",
+    "source": [
+     "homelab, scripts/backup/backup-local.sh"
+    ],
+    "termes": [
+     {
+      "nom": "set -e",
+      "sens": "L'option de Bash qui arrête le script à la première erreur."
+     },
+     {
+      "nom": "trap",
+      "sens": "La commande de Bash qui réagit à un événement, par exemple une erreur."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p>Mon script de sauvegarde commençait par <code>set -e</code>. Un audit a posé la question : que se passe-t-il si <b>un</b> conteneur est arrêté ce soir-là ? Réponse : le script s'arrête, et aucune copie ne part, ni sur le disque ni hors de la maison.</p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p><code>set -e</code> est une bonne règle quand chaque étape dépend de la précédente. Ici, les étapes sont <b>indépendantes</b>. L'échec de l'une ne doit pas annuler les autres.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"schema\"><span class=\"bloc\">set -e</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">Étape 3 échoue</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">Étapes 4 à 18 annulées</span></div><div class=\"schema\"><span class=\"bloc\">trap ERR</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">Étape 3 échoue</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Étapes 4 à 18 faites</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Alerte à la fin</span></div><p>Le script note l'erreur, continue, et se termine quand même par un échec. L'alerte part, mais les copies aussi.</p>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>set -Euo pipefail\nFAIL=0\ntrap 'FAIL=1; echo \"erreur ligne $LINENO\"' ERR\n# ... les étapes ...\nexit $FAIL</code></pre><ul><li><code>trap … ERR</code> : à chaque erreur, noter et continuer.</li><li><code>-E</code> : le piège vaut aussi dans les fonctions.</li><li><code>exit $FAIL</code> : le résultat final reste honnête.</li></ul>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">Je choisis la réaction à l'erreur selon les étapes. Si elles dépendent les unes des autres, je m'arrête. Si elles sont indépendantes, je continue et je signale l'échec à la fin.</p>"
+     }
+    ],
+    "questions": [
+     "s:set-e:a",
+     "s:set-e:b",
+     "s:set-e:c"
+    ],
+    "minutes": 2
+   },
+   {
+    "id": "tester-la-bonne-condition",
+    "section": "scripts",
+    "titre": "17 555 redémarrages en 22 heures",
+    "source": [
+     "homelab, docs/lessons-learned.md, n° 5"
+    ],
+    "termes": [
+     {
+      "nom": "systemd",
+      "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe."
+     },
+     {
+      "nom": "NRestarts",
+      "sens": "Le compteur systemd des redémarrages automatiques d'un service."
+     }
+    ],
+    "parties": [
+     {
+      "titre": "Que s'est-il passé ?",
+      "html": "<p>Pour refroidir le serveur, j'ai limité le processeur à 3,4 GHz dans la configuration d'un service. Huit secondes plus tard, tout allait bien. En 22 heures, ce service a redémarré <b>17 555 fois</b>.</p>"
+     },
+     {
+      "titre": "Pourquoi ?",
+      "html": "<p>Quand le mode turbo s'éteint, le maximum du processeur descend à 2,6 GHz. Ma limite de 3,4 devenait alors une valeur interdite, et le service s'arrêtait avec une erreur. Mon test avait eu lieu <b>avant</b> cette situation.</p>"
+     },
+     {
+      "titre": "Comment ça marche ?",
+      "html": "<div class=\"schema\"><span class=\"bloc\">Turbo allumé</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">3,4 autorisé</span><i aria-hidden=\"true\">→</i><span class=\"bloc bien\">Le service tourne</span></div><div class=\"schema\"><span class=\"bloc\">Turbo éteint</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">maximum 2,6</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">3,4 refusé</span><i aria-hidden=\"true\">→</i><span class=\"bloc mal\">Arrêt</span><i aria-hidden=\"true\">→</i><span class=\"bloc\">Relance automatique</span></div><p>Vu de loin, le service était presque toujours « actif » : systemd le relançait aussitôt.</p>"
+     },
+     {
+      "titre": "La vraie commande",
+      "html": "<pre><code>systemctl show mon-service -p NRestarts\njournalctl -u mon-service -n 20</code></pre><ul><li><code>NRestarts</code> devrait rester près de zéro.</li><li>Le journal donnait la cause en clair : valeur hors limites.</li></ul>"
+     },
+     {
+      "titre": "À dire en entretien",
+      "html": "<p class=\"remarque\">Un correctif se teste dans la situation qui provoque la panne, pas seulement juste après. Et je regarde le compteur de redémarrages, pas seulement l'état « actif ».</p>"
+     }
+    ],
+    "questions": [
+     "s:tester-la-bonne-condition:a",
+     "s:tester-la-bonne-condition:b",
+     "s:tester-la-bonne-condition:c"
+    ],
+    "minutes": 2
+   }
+  ]
+ }
+]

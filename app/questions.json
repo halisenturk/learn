@@ -2,527 +2,611 @@
  {
   "id": "t:systemd:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "systemd",
   "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
-  "theme": "Linux"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:systemd:nom",
   "type": "sens-terme",
   "masque": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
+  "theme": "Linux",
   "terme": "systemd",
   "sens": "Le chef d’orchestre de Linux : il démarre les programmes, les relance et les lance à heure fixe.",
-  "theme": "Linux"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:cron:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "cron",
   "sens": "Le planificateur historique de Linux : telle commande à telle heure.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:cron:nom",
   "type": "sens-terme",
   "masque": "Le planificateur historique de Linux : telle commande à telle heure.",
+  "theme": "Linux",
   "terme": "cron",
   "sens": "Le planificateur historique de Linux : telle commande à telle heure.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:ssh:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "SSH",
   "sens": "Une connexion chiffrée au terminal d’une machine distante.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:ssh:nom",
   "type": "sens-terme",
   "masque": "Une connexion chiffrée au terminal d’une machine distante.",
+  "theme": "Linux",
   "terme": "SSH",
   "sens": "Une connexion chiffrée au terminal d’une machine distante.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:journal-log:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "Journal (log)",
   "sens": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:journal-log:nom",
   "type": "sens-terme",
   "masque": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
+  "theme": "Linux",
   "terme": "Journal (log)",
   "sens": "Ce qu’un programme écrit pendant qu’il travaille ; le premier endroit où regarder en cas de panne.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:machine-virtuelle:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "Machine virtuelle",
   "sens": "Un ordinateur complet simulé à l’intérieur d’un autre.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:machine-virtuelle:nom",
   "type": "sens-terme",
   "masque": "Un ordinateur complet simulé à l’intérieur d’un autre.",
+  "theme": "Linux",
   "terme": "Machine virtuelle",
   "sens": "Un ordinateur complet simulé à l’intérieur d’un autre.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:kvm:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "KVM",
   "sens": "Le moteur de virtualisation intégré à Linux.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:kvm:nom",
   "type": "sens-terme",
   "masque": "Le moteur de virtualisation intégré à Linux.",
+  "theme": "Linux",
   "terme": "KVM",
   "sens": "Le moteur de virtualisation intégré à Linux.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:git:sens",
   "type": "terme-sens",
+  "theme": "Linux",
   "terme": "Git",
   "sens": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:git:nom",
   "type": "sens-terme",
   "masque": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
+  "theme": "Linux",
   "terme": "Git",
   "sens": "L’historique de chaque fichier : qui a changé quoi, quand, et comment revenir en arrière.",
-  "theme": "Linux"
+  "source": "glossaire"
  },
  {
   "id": "t:reseau-prive-vpn:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "Réseau privé (VPN)",
   "sens": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:reseau-prive-vpn:nom",
   "type": "sens-terme",
   "masque": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
+  "theme": "Réseau et sécurité",
   "terme": "Réseau privé (VPN)",
   "sens": "Un tunnel chiffré entre mes appareils, invisible depuis Internet.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:tailscale:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "Tailscale",
   "sens": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:tailscale:nom",
   "type": "sens-terme",
   "masque": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
+  "theme": "Réseau et sécurité",
   "terme": "Tailscale",
   "sens": "Un VPN bâti sur WireGuard qui relie mes appareils sans ouvrir de port sur la box.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:port:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "Port",
   "sens": "Une porte numérotée d’une machine ; chaque service écoute derrière la sienne.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:port:nom",
   "type": "sens-terme",
   "masque": "Une ___e numérotée d’une machine ; chaque service écoute derrière la sienne.",
+  "theme": "Réseau et sécurité",
   "terme": "Port",
   "sens": "Une porte numérotée d’une machine ; chaque service écoute derrière la sienne.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:pare-feu:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "Pare-feu",
   "sens": "Le gardien qui décide qui peut frapper à quelle porte.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:pare-feu:nom",
   "type": "sens-terme",
   "masque": "Le gardien qui décide qui peut frapper à quelle porte.",
+  "theme": "Réseau et sécurité",
   "terme": "Pare-feu",
   "sens": "Le gardien qui décide qui peut frapper à quelle porte.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire",
+  "lecon": "actif-ne-veut-pas-dire"
  },
  {
   "id": "t:reverse-proxy:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "Reverse proxy",
   "sens": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:reverse-proxy:nom",
   "type": "sens-terme",
   "masque": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
+  "theme": "Réseau et sécurité",
   "terme": "Reverse proxy",
   "sens": "L’accueil unique : il reçoit toutes les demandes et les dirige vers le bon service.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:https:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "HTTPS",
   "sens": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:https:nom",
   "type": "sens-terme",
   "masque": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
+  "theme": "Réseau et sécurité",
   "terme": "HTTPS",
   "sens": "La connexion chiffrée du web, avec un certificat qui prouve l’identité du site.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:dns:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "DNS",
   "sens": "L’annuaire qui traduit un nom en adresse.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:dns:nom",
   "type": "sens-terme",
   "masque": "L’annuaire qui traduit un nom en adresse.",
+  "theme": "Réseau et sécurité",
   "terme": "DNS",
   "sens": "L’annuaire qui traduit un nom en adresse.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:dns-01:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": "DNS-01",
   "sens": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:dns-01:nom",
   "type": "sens-terme",
   "masque": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
+  "theme": "Réseau et sécurité",
   "terme": "DNS-01",
   "sens": "Une façon de prouver qu’un nom de domaine est à soi en y écrivant un code temporaire.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:env:sens",
   "type": "terme-sens",
+  "theme": "Réseau et sécurité",
   "terme": ".env",
   "sens": "Le fichier des secrets, gardé hors de Git.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:env:nom",
   "type": "sens-terme",
   "masque": "Le fichier des secrets, gardé hors de Git.",
+  "theme": "Réseau et sécurité",
   "terme": ".env",
   "sens": "Le fichier des secrets, gardé hors de Git.",
-  "theme": "Réseau et sécurité"
+  "source": "glossaire"
  },
  {
   "id": "t:conteneur:sens",
   "type": "terme-sens",
+  "theme": "Docker",
   "terme": "Conteneur",
   "sens": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:conteneur:nom",
   "type": "sens-terme",
   "masque": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
+  "theme": "Docker",
   "terme": "Conteneur",
   "sens": "Une application enfermée dans sa propre boîte, avec tout ce qu’il lui faut ; si elle tombe, les autres continuent.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:docker:sens",
   "type": "terme-sens",
+  "theme": "Docker",
   "terme": "Docker",
   "sens": "Le logiciel qui fait tourner les conteneurs.",
-  "theme": "Docker"
+  "source": "glossaire"
  },
  {
   "id": "t:docker:nom",
   "type": "sens-terme",
   "masque": "Le logiciel qui fait tourner les conteneurs.",
+  "theme": "Docker",
   "terme": "Docker",
   "sens": "Le logiciel qui fait tourner les conteneurs.",
-  "theme": "Docker"
+  "source": "glossaire"
  },
  {
   "id": "t:docker-compose:sens",
   "type": "terme-sens",
+  "theme": "Docker",
   "terme": "Docker Compose",
   "sens": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:docker-compose:nom",
   "type": "sens-terme",
   "masque": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
+  "theme": "Docker",
   "terme": "Docker Compose",
   "sens": "Un fichier texte qui décrit un service : quelle version, quels dossiers, quels accès.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:volume:sens",
   "type": "terme-sens",
+  "theme": "Docker",
   "terme": "Volume",
   "sens": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:volume:nom",
   "type": "sens-terme",
   "masque": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
+  "theme": "Docker",
   "terme": "Volume",
   "sens": "Le dossier où un conteneur garde ses données ; il survit quand on recrée le conteneur.",
-  "theme": "Docker"
+  "source": "glossaire",
+  "lecon": "conteneur-et-donnees"
  },
  {
   "id": "t:sidecar:sens",
   "type": "terme-sens",
+  "theme": "Docker",
   "terme": "sidecar",
   "sens": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
-  "theme": "Docker"
+  "source": "glossaire"
  },
  {
   "id": "t:sidecar:nom",
   "type": "sens-terme",
   "masque": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
+  "theme": "Docker",
   "terme": "sidecar",
   "sens": "Un petit conteneur attaché à un autre pour lui prêter une fonction, ici son réseau.",
-  "theme": "Docker"
+  "source": "glossaire"
  },
  {
   "id": "t:restic:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "restic",
   "sens": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire",
+  "lecon": "sauvegarde-restauree"
  },
  {
   "id": "t:restic:nom",
   "type": "sens-terme",
   "masque": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
+  "theme": "Sauvegarde et supervision",
   "terme": "restic",
   "sens": "Un outil de sauvegarde libre qui chiffre et n’envoie que ce qui a changé.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire",
+  "lecon": "sauvegarde-restauree"
  },
  {
   "id": "t:deduplication:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "Déduplication",
   "sens": "Deux morceaux identiques ne sont stockés qu’une fois.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:deduplication:nom",
   "type": "sens-terme",
   "masque": "Deux morceaux identiques ne sont stockés qu’une fois.",
+  "theme": "Sauvegarde et supervision",
   "terme": "Déduplication",
   "sens": "Deux morceaux identiques ne sont stockés qu’une fois.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:rpo:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "RPO",
   "sens": "La quantité de données qu’on accepte de perdre, comptée en temps.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:rpo:nom",
   "type": "sens-terme",
   "masque": "La quantité de données qu’on accepte de perdre, comptée en temps.",
+  "theme": "Sauvegarde et supervision",
   "terme": "RPO",
   "sens": "La quantité de données qu’on accepte de perdre, comptée en temps.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:rto:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "RTO",
   "sens": "Le temps qu’il faut pour tout remettre en marche.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:rto:nom",
   "type": "sens-terme",
   "masque": "Le temps qu’il faut pour tout remettre en marche.",
+  "theme": "Sauvegarde et supervision",
   "terme": "RTO",
   "sens": "Le temps qu’il faut pour tout remettre en marche.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:metrique:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "Métrique",
   "sens": "Une mesure prise régulièrement : température, mémoire, espace disque.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:metrique:nom",
   "type": "sens-terme",
   "masque": "Une mesure prise régulièrement : température, mémoire, espace disque.",
+  "theme": "Sauvegarde et supervision",
   "terme": "Métrique",
   "sens": "Une mesure prise régulièrement : température, mémoire, espace disque.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:homme-mort:sens",
   "type": "terme-sens",
+  "theme": "Sauvegarde et supervision",
   "terme": "Homme mort",
   "sens": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:homme-mort:nom",
   "type": "sens-terme",
   "masque": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
+  "theme": "Sauvegarde et supervision",
   "terme": "Homme mort",
   "sens": "Le principe est inversé : c’est l’absence de signal qui déclenche l’alerte.",
-  "theme": "Sauvegarde et supervision"
+  "source": "glossaire"
  },
  {
   "id": "t:api:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "API",
   "sens": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:api:nom",
   "type": "sens-terme",
   "masque": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
+  "theme": "Données et web",
   "terme": "API",
   "sens": "La porte d’entrée prévue pour les programmes, là où une page est prévue pour les humains.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:sqlite:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "SQLite",
   "sens": "Une base de données complète dans un seul fichier.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:sqlite:nom",
   "type": "sens-terme",
   "masque": "Une base de données complète dans un seul fichier.",
+  "theme": "Données et web",
   "terme": "SQLite",
   "sens": "Une base de données complète dans un seul fichier.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:postgresql:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "PostgreSQL",
   "sens": "Une base de données libre, utilisée en entreprise.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:postgresql:nom",
   "type": "sens-terme",
   "masque": "Une base de données libre, utilisée en entreprise.",
+  "theme": "Données et web",
   "terme": "PostgreSQL",
   "sens": "Une base de données libre, utilisée en entreprise.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:ocr:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "OCR",
   "sens": "La lecture automatique du texte sur une image ou un papier scanné.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:ocr:nom",
   "type": "sens-terme",
   "masque": "La lecture automatique du texte sur une image ou un papier scanné.",
+  "theme": "Données et web",
   "terme": "OCR",
   "sens": "La lecture automatique du texte sur une image ou un papier scanné.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:modele-de-langage:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "Modèle de langage",
   "sens": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:modele-de-langage:nom",
   "type": "sens-terme",
   "masque": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
+  "theme": "Données et web",
   "terme": "Modèle de langage",
   "sens": "Une IA qui lit et écrit du texte, ici celles de la famille Claude.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:token:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "token",
   "sens": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:token:nom",
   "type": "sens-terme",
   "masque": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
+  "theme": "Données et web",
   "terme": "token",
   "sens": "L’unité de facturation d’une IA, à peu près un morceau de mot.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:410-gone:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "410 Gone",
   "sens": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:410-gone:nom",
   "type": "sens-terme",
   "masque": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
+  "theme": "Données et web",
   "terme": "410 Gone",
   "sens": "La réponse d’un site qui dit : cette page a été supprimée pour de bon.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:cloudflare-worker:sens",
   "type": "terme-sens",
+  "theme": "Données et web",
   "terme": "Cloudflare Worker",
   "sens": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "t:cloudflare-worker:nom",
   "type": "sens-terme",
   "masque": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
+  "theme": "Données et web",
   "terme": "Cloudflare Worker",
   "sens": "Un petit programme qui répond depuis les serveurs de Cloudflare, près du visiteur.",
-  "theme": "Données et web"
+  "source": "glossaire"
  },
  {
   "id": "m:kvm",
@@ -535,7 +619,7 @@
    "Key Value Machine"
   ],
   "explication": "La virtualisation intégrée au noyau Linux. Elle s'appuie sur le processeur.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:ufw",
@@ -548,7 +632,7 @@
    "User Firewall"
   ],
   "explication": "Une façade simple pour le pare-feu de Linux.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:rpo",
@@ -561,7 +645,7 @@
    "La vitesse de restauration"
   ],
   "explication": "Une sauvegarde par nuit donne un RPO d'un jour. Le temps de remise en marche, c'est le RTO.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:dns",
@@ -574,7 +658,7 @@
    "Domain Number Standard"
   ],
   "explication": "L'annuaire qui traduit un nom en adresse.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:ss",
@@ -587,7 +671,7 @@
    "chmod 600"
   ],
   "explication": "t : TCP, u : UDP, l : à l'écoute, p : programme, n : numéros.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:journalctl",
@@ -600,7 +684,7 @@
    "crontab -l"
   ],
   "explication": "Avec -f, le journal défile en direct.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:df",
@@ -613,7 +697,7 @@
    "lsblk -f"
   ],
   "explication": "du mesure un dossier, df une partition entière, free la mémoire.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:compose",
@@ -626,7 +710,7 @@
    "Affiche les journaux"
   ],
   "explication": "Seuls les conteneurs dont la recette a changé sont recréés.",
-  "type": "choix"
+  "type": "choix-simple"
  },
  {
   "id": "m:600",
@@ -639,6 +723,339 @@
    "Aucun droit pour personne"
   ],
   "explication": "6 : lire et écrire, 0 : rien pour le groupe, 0 : rien pour les autres.",
-  "type": "choix"
+  "type": "choix-simple"
+ },
+ {
+  "id": "s:conteneur-et-donnees:a",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "conteneur-et-donnees",
+  "question": "<p>Que perd-on quand on supprime un conteneur dont les données sont dans un volume ?</p>",
+  "explication": "<p>Le conteneur est jetable, le volume ne l'est pas.</p>",
+  "source": "homelab, README (Docker Compose)",
+  "choix": [
+   "Rien d'important : le volume existe toujours",
+   "Toutes les données de l'application",
+   "L'image, qu'il faudra télécharger encore une fois"
+  ],
+  "raisons": [
+   "",
+   "Elles sont dans le volume, pas dans le conteneur.",
+   "L'image reste sur le disque tant qu'on ne l'efface pas."
+  ]
+ },
+ {
+  "id": "s:conteneur-et-donnees:b",
+  "type": "completer",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "conteneur-et-donnees",
+  "question": "<p>Complète la commande qui recrée les conteneurs en arrière-plan : <code>docker compose … -d</code></p>",
+  "explication": "<p><code>up -d</code> applique ce qui est écrit dans le fichier, nouvelle image comprise.</p>",
+  "source": "homelab, README (Docker Compose)",
+  "choix": [
+   "<code>up</code>",
+   "<code>pull</code>",
+   "<code>restart</code>"
+  ],
+  "raisons": [
+   "",
+   "<code>pull</code> télécharge seulement les images.",
+   "<code>restart</code> relance le même conteneur, avec l'ancienne image."
+  ]
+ },
+ {
+  "id": "s:conteneur-et-donnees:c",
+  "type": "situation",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "conteneur-et-donnees",
+  "question": "<p>Une application te demande d'utiliser l'image <code>latest</code>. Que fais-tu ?</p>",
+  "explication": "<p>Une version écrite se relit, se compare et permet de revenir en arrière.</p>",
+  "source": "homelab, README (Docker Compose)",
+  "choix": [
+   "J'écris le numéro de version exact dans le fichier Compose",
+   "Je garde <code>latest</code>, c'est toujours la version la plus sûre",
+   "Je désactive les mises à jour de cette application"
+  ],
+  "raisons": [
+   "",
+   "<code>latest</code> peut changer un jour où personne ne regarde.",
+   "Une version fixe se met à jour, mais au moment choisi."
+  ]
+ },
+ {
+  "id": "s:actif-ne-veut-pas-dire:a",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "actif-ne-veut-pas-dire",
+  "question": "<p>Quelle commande prouve que le pare-feu filtre ?</p>",
+  "explication": "<p>On interroge le pare-feu, pas le service qui le lance.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 1",
+  "choix": [
+   "<code>sudo ufw status</code>",
+   "<code>systemctl is-active ufw</code>",
+   "<code>ping</code> vers le serveur"
+  ],
+  "raisons": [
+   "",
+   "Elle dit seulement que le service a démarré.",
+   "Une réponse au ping ne dit rien sur les règles."
+  ]
+ },
+ {
+  "id": "s:actif-ne-veut-pas-dire:b",
+  "type": "ordonner",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "actif-ne-veut-pas-dire",
+  "question": "<p>Mets la mise en place dans un ordre sans danger</p>",
+  "explication": "<p>Autoriser SSH avant d'activer, sinon la connexion en cours est la dernière.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 1",
+  "etapes": [
+   "Refuser par défaut ce qui entre",
+   "Autoriser SSH depuis le réseau privé",
+   "Activer le pare-feu",
+   "Vérifier avec <code>sudo ufw status</code>"
+  ]
+ },
+ {
+  "id": "s:actif-ne-veut-pas-dire:c",
+  "type": "entretien",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "actif-ne-veut-pas-dire",
+  "question": "<p>« Comment vérifiez-vous qu'une protection fonctionne ? »</p>",
+  "explication": "<p>Je teste le résultat, pas le voyant. Pour un pare-feu, je lis les règles actives, puis j'essaie une connexion qui doit être refusée depuis une autre machine.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 1"
+ },
+ {
+  "id": "s:panne-silencieuse:a",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "panne-silencieuse",
+  "question": "<p>Pourquoi la surveillance n'a-t-elle rien vu ?</p>",
+  "explication": "<p>« Allumé » et « réussi » sont deux contrôles différents.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 3",
+  "choix": [
+   "Elle vérifiait les services allumés, pas le résultat des tâches",
+   "Elle était en panne pendant ces deux semaines",
+   "La tâche ne laissait aucune trace"
+  ],
+  "raisons": [
+   "",
+   "Elle marchait, mais elle posait une autre question.",
+   "Les erreurs étaient dans le journal. Personne n'avait de raison de le lire."
+  ]
+ },
+ {
+  "id": "s:panne-silencieuse:b",
+  "type": "erreur",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "panne-silencieuse",
+  "question": "<p>Cette tâche peut échouer sans que personne le sache. Que manque-t-il ?</p><pre><code>[Unit]\nDescription=Sauvegarde de nuit\n[Service]\nType=oneshot\nExecStart=/home/moi/sauvegarde.sh</code></pre>",
+  "explication": "<p><code>OnFailure=</code> lance un autre service, qui envoie le message.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 3",
+  "choix": [
+   "La ligne <code>OnFailure=</code> dans <code>[Unit]</code>",
+   "La ligne <code>Restart=always</code> dans <code>[Service]</code>",
+   "Un <code>sleep</code> avant la commande"
+  ],
+  "raisons": [
+   "",
+   "Relancer sans fin une sauvegarde qui échoue ne prévient personne.",
+   "Attendre ne change rien au résultat."
+  ]
+ },
+ {
+  "id": "s:panne-silencieuse:c",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "panne-silencieuse",
+  "question": "<p>Que veut dire <code>--</code> seul dans une commande ?</p>",
+  "explication": "<p>Utile aussi pour effacer un fichier dont le nom commence par un tiret : <code>rm -- -fichier</code>.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 3",
+  "choix": [
+   "Fin des options : la suite est du texte ou des fichiers",
+   "Un commentaire, comme <code>#</code>",
+   "Répéter la dernière option"
+  ],
+  "raisons": [
+   "",
+   "En shell, le commentaire commence par <code>#</code>.",
+   "Aucune commande ne lit <code>--</code> ainsi."
+  ]
+ },
+ {
+  "id": "s:sauvegarde-restauree:a",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "sauvegarde-restauree",
+  "question": "<p>Que prouve une sauvegarde qui se termine sans erreur ?</p>",
+  "explication": "<p>La restauration est le test. Le reste est un bon signe.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 7 et 8",
+  "choix": [
+   "Que des fichiers ont été copiés, pas qu'on sait repartir",
+   "Que le serveur peut être reconstruit",
+   "Que tous les dossiers importants y sont"
+  ],
+  "raisons": [
+   "",
+   "Seule une restauration le montre.",
+   "Des dossiers créés après le script peuvent manquer."
+  ]
+ },
+ {
+  "id": "s:sauvegarde-restauree:b",
+  "type": "situation",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "sauvegarde-restauree",
+  "question": "<p>Tu ajoutes une application au serveur. Que fais-tu pour la sauvegarde ?</p>",
+  "explication": "<p>La portée d'une sauvegarde vieillit. On la relit à chaque nouveau projet.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 7 et 8",
+  "choix": [
+   "J'ajoute ses données au script, puis je teste leur restauration",
+   "Rien : le script prend tout automatiquement",
+   "J'attends le prochain audit"
+  ],
+  "raisons": [
+   "",
+   "Il ne prend que ce qui est écrit dedans.",
+   "Entre-temps, une panne emporte les données."
+  ]
+ },
+ {
+  "id": "s:sauvegarde-restauree:c",
+  "type": "choix",
+  "theme": "Serveur",
+  "section": "serveur",
+  "lecon": "sauvegarde-restauree",
+  "question": "<p>Dans la règle 3-2-1, que veut dire le 1 ?</p>",
+  "explication": "<p>3 copies, 2 supports, 1 ailleurs.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 7 et 8",
+  "choix": [
+   "Une copie hors de la maison",
+   "Une sauvegarde par jour",
+   "Un seul outil pour toutes les copies"
+  ],
+  "raisons": [
+   "",
+   "La règle parle des copies, pas de la fréquence.",
+   "Deux outils différents sont même un avantage."
+  ]
+ },
+ {
+  "id": "s:set-e:a",
+  "type": "choix",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "set-e",
+  "question": "<p>Quand <code>set -e</code> est-il un bon choix ?</p>",
+  "explication": "<p>La question à poser : si cette étape échoue, les suivantes ont-elles encore un sens ?</p>",
+  "source": "homelab, scripts/backup/backup-local.sh",
+  "choix": [
+   "Quand chaque étape a besoin de la précédente",
+   "Toujours, c'est une règle de base",
+   "Jamais, il cache les erreurs"
+  ],
+  "raisons": [
+   "",
+   "Entre des étapes indépendantes, il annule du travail utile.",
+   "Au contraire, il s'arrête dessus."
+  ]
+ },
+ {
+  "id": "s:set-e:b",
+  "type": "completer",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "set-e",
+  "question": "<p>Complète pour que le script signale l'échec à la fin : <code>exit …</code></p>",
+  "explication": "<p>systemd lit ce code de sortie pour décider d'envoyer l'alerte.</p>",
+  "source": "homelab, scripts/backup/backup-local.sh",
+  "choix": [
+   "<code>$FAIL</code>",
+   "<code>0</code>",
+   "<code>$LINENO</code>"
+  ],
+  "raisons": [
+   "",
+   "<code>0</code> veut dire « tout va bien », même après une erreur.",
+   "C'est un numéro de ligne, pas un résultat."
+  ]
+ },
+ {
+  "id": "s:set-e:c",
+  "type": "ordonner",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "set-e",
+  "question": "<p>Que fait le script corrigé quand une étape échoue ?</p>",
+  "explication": "<p>Rien n'est caché, et rien d'utile n'est annulé.</p>",
+  "source": "homelab, scripts/backup/backup-local.sh",
+  "etapes": [
+   "L'étape échoue",
+   "<code>trap</code> note l'erreur",
+   "Les étapes suivantes se font quand même",
+   "Le script se termine par un échec",
+   "L'alerte part"
+  ]
+ },
+ {
+  "id": "s:tester-la-bonne-condition:a",
+  "type": "choix",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "tester-la-bonne-condition",
+  "question": "<p>Pourquoi le premier test n'a-t-il rien montré ?</p>",
+  "explication": "<p>La condition qui casse n'était pas encore arrivée.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 5",
+  "choix": [
+   "Le turbo était encore allumé : la limite était acceptée",
+   "Huit secondes ne suffisent pas à lire un journal",
+   "Le service ne relit sa configuration que le lendemain"
+  ],
+  "raisons": [
+   "",
+   "Le journal était correct, la panne n'avait pas encore eu lieu.",
+   "Il l'avait déjà lue, et elle était valable à ce moment."
+  ]
+ },
+ {
+  "id": "s:tester-la-bonne-condition:b",
+  "type": "situation",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "tester-la-bonne-condition",
+  "question": "<p>Un service est « actif », mais tu as un doute. Que regardes-tu d'abord ?</p>",
+  "explication": "<p>Un service qui tombe et se relève sans cesse a l'air en bonne santé.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 5",
+  "choix": [
+   "Son compteur de redémarrages et son journal",
+   "Seulement <code>systemctl is-active</code>",
+   "Je le redémarre pour être tranquille"
+  ],
+  "raisons": [
+   "",
+   "Entre deux relances, il répond « active ».",
+   "Cela efface les indices sans expliquer la panne."
+  ]
+ },
+ {
+  "id": "s:tester-la-bonne-condition:c",
+  "type": "entretien",
+  "theme": "Scripts",
+  "section": "scripts",
+  "lecon": "tester-la-bonne-condition",
+  "question": "<p>« Racontez une panne que vous avez causée vous-même. »</p>",
+  "explication": "<p>J'ai mis une limite de fréquence dans la configuration d'un service. Elle devenait invalide quand le turbo s'éteignait, et le service redémarrait en boucle. J'ai comparé le compteur de redémarrages avec les mesures de fréquence, puis placé la limite dans le noyau. Depuis, je teste dans la condition qui casse.</p>",
+  "source": "homelab, docs/lessons-learned.md, n° 5"
  }
 ]
